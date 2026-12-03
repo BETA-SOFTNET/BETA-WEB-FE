@@ -1314,81 +1314,56 @@ export default function Experience() {
                 ))}
               </motion.p>
 
-              {/* Quick Action Buttons */}
-              <motion.div
-                variants={heroButtonsContainerVariants}
-                className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
-              >
-                <motion.div variants={heroLeftButtonVariants} className="w-full sm:w-auto will-change-transform">
-                  <button
-                    type="button"
-                    onClick={handleStartSignIn}
-                    className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003A8C] active:bg-[#002D7A] border border-transparent text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
-                  >
-                    <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
-                    <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
-                    <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-                  </button>
-                </motion.div>
+        {/* Quick Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
+        >
+          <button
+            type="button"
+            onClick={handleStartSignIn}
+            className="group w-full sm:w-auto h-11 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003882] active:bg-[#002D7A] border border-transparent text-white text-sm font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={2} />
+            <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-blue-100 group-hover:text-white transition-colors duration-200" strokeWidth={2} />
+          </button>
 
-                <motion.div variants={heroRightButtonVariants} className="w-full sm:w-auto will-change-transform">
-                  <a
-                    href="#steps-guide"
-                    className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
-                  >
-                    <span>View Step-by-Step Guide</span>
-                    <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-                  </a>
-                </motion.div>
-              </motion.div>
+          <a
+            href="#steps-guide"
+            className="group w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-[#F5F9FF] active:bg-[#EBF3FE] border border-[#004AAD]/25 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-sm font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
+          >
+            <span>View Step-by-Step Guide</span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-[#004AAD]/70 group-hover:text-[#004AAD] transition-colors duration-200" strokeWidth={2} />
+          </a>
+        </motion.div>
 
-              {/* Key Feature Badges */}
-              <motion.div
-                variants={heroCardsContainerVariants}
-                className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left"
-              >
-                {[
-                  { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
-                  { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
-                  { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
-                  { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
-                ].map((feature, i) => (
-                  <motion.div
-                    key={i}
-                    variants={heroCardItemVariants}
-                    className="h-full will-change-transform"
-                  >
-                    <motion.div
-                      variants={heroCardInnerVariants}
-                      whileHover={
-                        prefersReducedMotion
-                          ? undefined
-                          : {
-                            y: -6,
-                            transition: { type: 'spring', stiffness: 260, damping: 20 }
-                          }
-                      }
-                      className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_28px_-10px_rgba(0,74,173,0.16)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col items-start"
-                    >
-                      <motion.div
-                        variants={heroCardIconVariants}
-                        className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200"
-                      >
-                        <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                      </motion.div>
-                      <motion.div variants={heroCardContentVariants}>
-                        <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
-                          {feature.title}
-                        </h3>
-                        <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
-                          {feature.desc}
-                        </p>
-                      </motion.div>
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
+        {/* Key Feature Badges */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
+          {[
+            { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
+            { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
+            { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
+            { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
+          ].map((feature, i) => (
+            <div
+              key={i}
+              className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_4px_16px_-4px_rgba(0,74,173,0.08)] transition-all duration-200 flex flex-col items-start"
+            >
+              <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EFFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
+                <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+              </div>
+              <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                {feature.title}
+              </h3>
+              <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                {feature.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Account Creation Guide */}
