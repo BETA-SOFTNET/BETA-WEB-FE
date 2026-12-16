@@ -11,7 +11,6 @@ import {
   Sparkles,
   HelpCircle,
   ChevronDown,
-  ChevronRight,
   UserCheck,
   Smartphone,
   ExternalLink,
@@ -20,14 +19,12 @@ import {
   RefreshCw,
   Layers,
   FileCheck2,
-  AlertCircle,
   Building,
   Briefcase,
   Inbox,
   User,
   Users,
   Check,
-  Copy,
   Globe,
   Eye,
   EyeOff,
@@ -245,13 +242,6 @@ export default function Experience() {
   // BNX Mail Login Guide State
   const [bnxAccountType, setBnxAccountType] = useState('child'); // 'child' | 'business'
   const [bnxStep, setBnxStep] = useState(1);
-  const [copiedText, setCopiedText] = useState('');
-
-  const handleCopy = (text) => {
-    navigator.clipboard.writeText(text);
-    setCopiedText(text);
-    setTimeout(() => setCopiedText(''), 2000);
-  };
 
   const bnxChildSteps = [
     {
@@ -676,1329 +666,1319 @@ export default function Experience() {
           animate="visible"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
         >
-          <motion.div
-            variants={heroBadgeVariants}
-            className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm"
-          >
-            <Sparkles className="h-4 w-4 text-[#004AAD]" />
-            <span>Interactive Onboarding & Login Guide</span>
-          </motion.div>
-
-          <motion.h1
-            variants={heroHeadingContainerVariants}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight"
-          >
-            {heroHeadingWords.map((word, idx) => (
-              <React.Fragment key={word.text}>
-                <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
-                  <motion.span
-                    variants={heroHeadingWordVariants}
-                    className={`inline-block will-change-transform ${word.accent ? 'text-[#004AAD]' : ''}`}
-                  >
-                    {word.text}
-                  </motion.span>
-                </span>
-                {idx < heroHeadingWords.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </motion.h1>
-
-          <motion.p
-            variants={heroDescContainerVariants}
-            className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
-          >
-            {heroDescriptionLines.map((line, idx) => (
-              <motion.span key={idx} variants={heroDescLineVariants} className="block will-change-transform">
-                {line}
-              </motion.span>
-            ))}
-          </motion.p>
-
-          {/* Quick Action Buttons */}
-          <motion.div
-            variants={heroButtonsContainerVariants}
-            className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
-          >
-            <motion.div variants={heroLeftButtonVariants} className="w-full sm:w-auto will-change-transform">
-              <button
-                type="button"
-                onClick={handleStartSignIn}
-                className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003A8C] active:bg-[#002D7A] border border-transparent text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
-              >
-                <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
-                <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
-                <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-              </button>
-            </motion.div>
-
-            <motion.div variants={heroRightButtonVariants} className="w-full sm:w-auto will-change-transform">
-              <a
-                href="#steps-guide"
-                className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
-              >
-                <span>View Step-by-Step Guide</span>
-                <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Key Feature Badges */}
-          <motion.div
-            variants={heroCardsContainerVariants}
-            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left"
-          >
-            {[
-              { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
-              { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
-              { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
-              { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
-            ].map((feature, i) => (
               <motion.div
-                key={i}
-                variants={heroCardItemVariants}
-                className="h-full will-change-transform"
+                variants={heroBadgeVariants}
+                className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm"
               >
-                <motion.div
-                  variants={heroCardInnerVariants}
-                  whileHover={
-                    prefersReducedMotion
-                      ? undefined
-                      : {
-                          y: -6,
-                          transition: { type: 'spring', stiffness: 260, damping: 20 }
-                        }
-                  }
-                  className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_28px_-10px_rgba(0,74,173,0.16)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col items-start"
-                >
-                  <motion.div
-                    variants={heroCardIconVariants}
-                    className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200"
+                <Sparkles className="h-4 w-4 text-[#004AAD]" />
+                <span>Interactive Onboarding & Login Guide</span>
+              </motion.div>
+
+              <motion.h1
+                variants={heroHeadingContainerVariants}
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight"
+              >
+                {heroHeadingWords.map((word, idx) => (
+                  <React.Fragment key={word.text}>
+                    <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+                      <motion.span
+                        variants={heroHeadingWordVariants}
+                        className={`inline-block will-change-transform ${word.accent ? 'text-[#004AAD]' : ''}`}
+                      >
+                        {word.text}
+                      </motion.span>
+                    </span>
+                    {idx < heroHeadingWords.length - 1 && ' '}
+                  </React.Fragment>
+                ))}
+              </motion.h1>
+
+              <motion.p
+                variants={heroDescContainerVariants}
+                className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
+              >
+                {heroDescriptionLines.map((line, idx) => (
+                  <motion.span key={idx} variants={heroDescLineVariants} className="block will-change-transform">
+                    {line}
+                  </motion.span>
+                ))}
+              </motion.p>
+
+              {/* Quick Action Buttons */}
+              <motion.div
+                variants={heroButtonsContainerVariants}
+                className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
+              >
+                <motion.div variants={heroLeftButtonVariants} className="w-full sm:w-auto will-change-transform">
+                  <button
+                    type="button"
+                    onClick={handleStartSignIn}
+                    className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003A8C] active:bg-[#002D7A] border border-transparent text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
                   >
-                    <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                  </motion.div>
-                  <motion.div variants={heroCardContentVariants}>
-                    <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
-                      {feature.desc}
-                    </p>
-                  </motion.div>
+                    <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
+                    <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
+                    <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
+                  </button>
+                </motion.div>
+
+                <motion.div variants={heroRightButtonVariants} className="w-full sm:w-auto will-change-transform">
+                  <a
+                    href="#steps-guide"
+                    className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
+                  >
+                    <span>View Step-by-Step Guide</span>
+                    <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
+                  </a>
                 </motion.div>
               </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
+
+              {/* Key Feature Badges */}
+              <motion.div
+                variants={heroCardsContainerVariants}
+                className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left"
+              >
+                {[
+                  { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
+                  { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
+                  { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
+                  { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
+                ].map((feature, i) => (
+                  <motion.div
+                    key={i}
+                    variants={heroCardItemVariants}
+                    className="h-full will-change-transform"
+                  >
+                    <motion.div
+                      variants={heroCardInnerVariants}
+                      whileHover={
+                        prefersReducedMotion
+                          ? undefined
+                          : {
+                            y: -6,
+                            transition: { type: 'spring', stiffness: 260, damping: 20 }
+                          }
+                      }
+                      className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_28px_-10px_rgba(0,74,173,0.16)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col items-start"
+                    >
+                      <motion.div
+                        variants={heroCardIconVariants}
+                        className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200"
+                      >
+                        <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                      </motion.div>
+                      <motion.div variants={heroCardContentVariants}>
+                        <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                          {feature.desc}
+                        </p>
+                      </motion.div>
+                    </motion.div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </motion.div>
       </section>
 
       {/* Main Step-by-Step Login Guide */}
-      <section id="steps-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-            How Sign In Works in <span className="text-[#004AAD]">4 Simple Steps</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
-            Select any step below to explore instructions, visual preview cards, and safety recommendations.
-          </p>
-        </div>
-
-        {/* Step Progress Navigation */}
-        <div role="navigation" aria-label="Authentication walkthrough steps" className="max-w-5xl mx-auto mb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-center gap-3 lg:gap-0">
-            {steps.map((s, idx) => {
-              const isCurrent = activeStep === s.id;
-              const isCompleted = activeStep > s.id;
-              return (
-                <React.Fragment key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveStep(s.id)}
-                    aria-current={isCurrent ? 'step' : undefined}
-                    className="group inline-flex items-center gap-2.5 text-left rounded-xl px-2 py-1.5 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 shrink-0"
-                  >
-                    <span
-                      className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-200 ${
-                        isCurrent
-                          ? 'bg-[#0052CC] text-white shadow-xs'
-                          : isCompleted
-                            ? 'bg-[#EAF2FF] text-[#0052CC]'
-                            : 'bg-[#E9EEF5] text-[#64748B] group-hover:bg-slate-200'
-                      }`}
-                    >
-                      {s.number}
-                    </span>
-                    <span
-                      className={`text-[13px] sm:text-sm whitespace-nowrap transition-colors duration-200 ${
-                        isCurrent
-                          ? 'font-bold text-[#0F172A]'
-                          : isCompleted
-                            ? 'font-semibold text-[#0F172A]'
-                            : 'font-medium text-[#64748B] group-hover:text-[#0F172A]'
-                      }`}
-                    >
-                      {s.shortTitle}
-                    </span>
-                    {isCompleted && (
-                      <Check className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2.5} />
-                    )}
-                  </button>
-
-                  {idx < steps.length - 1 && (
-                    <div
-                      aria-hidden="true"
-                      className={`hidden lg:block w-10 xl:w-14 h-px mx-2.5 transition-colors duration-200 ${
-                        activeStep > s.id ? 'bg-[#0052CC]/35' : 'bg-[#DCE5F2]'
-                      }`}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Main Content Container */}
-        <div className="max-w-5xl mx-auto rounded-[20px] bg-white border border-[#DCE5F2] shadow-[0_12px_40px_-14px_rgba(0,82,204,0.10),0_4px_16px_-4px_rgba(15,23,42,0.04)] relative overflow-hidden">
-          {/* Top-right curved light-blue decorative shape */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 260 220"
-            fill="none"
-            className="pointer-events-none absolute top-0 right-0 w-44 sm:w-56 h-auto"
-          >
-            <path
-              d="M78 0C106 58 148 92 260 112V0H78Z"
-              fill="#EAF2FF"
-            />
-            <path
-              d="M142 0C165 44 198 76 260 88V0H142Z"
-              fill="#D6E6FD"
-              fillOpacity="0.65"
-            />
-          </svg>
-
-          {/* Bottom-left curved light-blue decorative shape */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 360 150"
-            fill="none"
-            className="pointer-events-none absolute bottom-0 left-0 w-56 sm:w-72 h-auto"
-          >
-            <path
-              d="M0 44C74 44 138 78 214 150H0V44Z"
-              fill="#D9E8FE"
-              fillOpacity="0.7"
-            />
-            <path
-              d="M0 78C86 78 168 106 290 150H0V78Z"
-              fill="#EAF2FF"
-            />
-          </svg>
-
-          <div className="relative z-10 p-6 sm:p-10 lg:p-12">
-            <AnimatePresence mode="wait">
-              {steps
-                .filter((s) => s.id === activeStep)
-                .map((s) => (
-                  <motion.div
-                    key={s.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:min-h-[420px]"
-                  >
-                    {/* Left Section: Step Instructions */}
-                    <div className="lg:col-span-6 lg:pr-10 flex flex-col justify-center">
-                      <div>
-                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAF2FF] text-[#0052CC] text-[11px] font-bold uppercase tracking-[0.06em]">
-                          {s.tag}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-2xl sm:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight">
-                        {s.title}
-                      </h3>
-
-                      <p className="walkthrough-body-text mt-2.5 text-[15px] leading-relaxed">
-                        {s.description}
-                      </p>
-
-                      <div className="mt-7 space-y-5">
-                        {s.highlights.map((item, idx) => {
-                          const HighlightIcon = item.icon;
-                          return (
-                            <div key={idx} className="flex items-start gap-3.5">
-                              <div className="h-10 w-10 rounded-full bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0 mt-0.5">
-                                <HighlightIcon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                              </div>
-                              <div>
-                                <h4 className="text-[15px] font-semibold text-[#0F172A] leading-snug">
-                                  {item.title}
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px] leading-relaxed">
-                                  {item.desc}
-                                </p>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Right Section: Clean White Demonstration Card */}
-                    <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-[#DCE5F2] flex items-center">
-                      <div className="w-full rounded-[16px] bg-white border border-[#E6EDF7] shadow-[0_10px_35px_-10px_rgba(15,23,42,0.08)] p-6 sm:p-7">
-                        {/* Step 1 Preview */}
-                        {s.visualType === 'step1' && (
-                          <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <LogIn className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Access B2Auth Gateway
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Select Sign In from the top BETA navigation bar.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div className="p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between">
-                                <div className="flex items-center gap-2.5">
-                                  <div className="h-7 w-7 rounded-lg bg-[#0052CC] text-white text-xs font-bold flex items-center justify-center">
-                                    B
-                                  </div>
-                                  <span className="text-xs font-semibold text-[#0F172A]">
-                                    BETA Header Navigation
-                                  </span>
-                                </div>
-                                <div className="px-3 py-1.5 rounded-lg bg-[#0052CC] text-white text-xs font-semibold inline-flex items-center gap-1.5">
-                                  <LogIn className="h-3.5 w-3.5" strokeWidth={2} />
-                                  <span>Sign In</span>
-                                </div>
-                              </div>
-
-                              <div className="p-4 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] space-y-1.5">
-                                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0052CC]">
-                                  <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-                                  <span>Tip for Visitors</span>
-                                </div>
-                                <p className="walkthrough-body-text text-xs leading-relaxed">
-                                  The Experience button is displayed next to Sign In while logged out. Once authenticated, it transforms into your personal profile avatar.
-                                </p>
-                              </div>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-medium text-[#0052CC]">
-                                  Redirects securely via OAuth 2.0 to B2Auth
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Step 2 Preview: Credential Verification */}
-                        {s.visualType === 'step2' && (
-                          <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <Users className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Verify Your Credentials
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Enter your corporate email and password to continue.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div>
-                                <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
-                                  Corporate or Candidate Email
-                                </span>
-                                <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm">
-                                  <Mail className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
-                                  <span className="truncate text-[#64748B]">e.g., name@bnxmail.com</span>
-                                </div>
-                              </div>
-
-                              <div>
-                                <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
-                                  Password
-                                </span>
-                                <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2.5 text-sm">
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    <Lock className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
-                                    <span className={showPreviewPassword ? 'font-mono text-xs text-[#0F172A]' : 'text-[#64748B]'}>
-                                      {showPreviewPassword ? '••••••••••••' : 'Enter your password'}
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => setShowPreviewPassword((prev) => !prev)}
-                                    aria-label={showPreviewPassword ? 'Hide password preview' : 'Show password preview'}
-                                    className="text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
-                                  >
-                                    {showPreviewPassword ? (
-                                      <EyeOff className="h-4 w-4" strokeWidth={1.8} />
-                                    ) : (
-                                      <Eye className="h-4 w-4" strokeWidth={1.8} />
-                                    )}
-                                  </button>
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                className="w-full h-11 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] text-white text-sm font-semibold transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-default mt-1"
-                              >
-                                <span>Verify Credentials</span>
-                                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                              </button>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-semibold text-[#0052CC] underline underline-offset-2">
-                                  Forgot your password?
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Step 3 Preview: MFA Verification */}
-                        {s.visualType === 'step3' && (
-                          <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <Shield className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Two-Factor Authentication
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Enter your 6-digit verification passcode to continue.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div className="grid grid-cols-6 gap-2">
-                                {['8', '4', '2', '9', '1', '7'].map((digit, idx) => (
-                                  <div
-                                    key={idx}
-                                    className="h-12 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] text-[#0F172A] font-mono text-base font-bold flex items-center justify-center"
-                                  >
-                                    {digit}
-                                  </div>
-                                ))}
-                              </div>
-
-                              <div className="p-3.5 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] flex items-center justify-center gap-2 text-xs font-medium text-[#0F172A]">
-                                <CheckCircle2 className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2} />
-                                <span>Cryptographic token verified successfully</span>
-                              </div>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-medium text-[#475569]">
-                                  One-time security code expires in 30 seconds
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Step 4 Preview: Account Access */}
-                        {s.visualType === 'step4' && (
-                          <div>
-                            <div className="flex items-center justify-between p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] mb-4">
-                              <div className="flex items-center gap-3">
-                                <div className="h-10 w-10 rounded-full bg-[#0052CC] text-white text-sm font-bold flex items-center justify-center shrink-0">
-                                  M
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-bold text-[#0F172A] leading-tight">
-                                    Monica (Candidate)
-                                  </h4>
-                                  <span className="text-xs font-medium text-[#0052CC]">
-                                    Active Session
-                                  </span>
-                                </div>
-                              </div>
-                              <span className="text-[11px] font-semibold bg-[#EAF2FF] text-[#0052CC] px-2.5 py-1 rounded-full">
-                                Authenticated
-                              </span>
-                            </div>
-
-                            <div className="space-y-2.5">
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Application Status</span>
-                                <span className="text-[#0F172A] font-semibold">Round 2 Interview</span>
-                              </div>
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Unread Notifications</span>
-                                <span className="text-[#0052CC] font-semibold">2 Updates</span>
-                              </div>
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Ecosystem Workspace</span>
-                                <span className="text-[#0F172A] font-semibold">BNXMail Connected</span>
-                              </div>
-                            </div>
-
-                            <p className="walkthrough-body-text mt-4 text-xs text-center">
-                              Logged-in users have personalized navbar access and full application control.
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-            </AnimatePresence>
-          </div>
-        </div>
-
-        {/* Bottom Navigation Outside Main Container */}
-        {(() => {
-          const nextStep = steps.find((item) => item.id === activeStep + 1);
-          return (
-            <div className="max-w-5xl mx-auto mt-6 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              {activeStep > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(activeStep - 1)}
-                  className="h-11 px-5 rounded-[12px] bg-white hover:bg-[#F5F8FC] border border-[#DCE5F2] hover:border-[#0052CC]/35 text-[#0052CC] text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
-                >
-                  <ArrowLeft className="h-4 w-4 text-[#0052CC]" strokeWidth={2} />
-                  <span>Previous Step</span>
-                </button>
-              ) : (
-                <div className="hidden sm:block" />
-              )}
-
-              {activeStep < 4 && nextStep ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(activeStep + 1)}
-                  className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
-                >
-                  <span>Next: {nextStep.shortTitle}</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleStartSignIn}
-                  className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
-                >
-                  <LogIn className="h-4 w-4" strokeWidth={2} />
-                  <span>Ready to Sign In</span>
-                </button>
-              )}
-            </div>
-          );
-        })()}
-      </section>
-
-      {/* ========================================================================= */}
-      {/* NEW SECTION: BNX Mail Interactive Login Guide */}
-      {/* ========================================================================= */}
-      <section id="bnx-mail-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 border-t border-slate-200/80 mt-6">
-        
-        {/* BNX Mail Section Introduction Banner */}
-        <div className="experience-glass-card rounded-3xl p-8 sm:p-10 mb-12 bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 border border-blue-100 shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-8 space-y-4 text-left">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#004AAD] text-xs font-extrabold uppercase tracking-wider">
-                  <Sparkles className="h-3.5 w-3.5 text-[#004AAD]" />
-                  <span>Official Platform Guide</span>
-                </span>
-                <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
-                  <Shield className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Real-Time Collaborative Email</span>
-                </span>
-              </div>
-
-              <div className="flex items-center space-x-4 pt-1">
-                <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex items-center justify-center shrink-0">
-                  <img src="/bnx_mail_logo.png" alt="BNX Mail" className="h-full w-full object-contain" />
-                </div>
-                <div>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
-                    BNX Mail <span className="text-[#004AAD]">Login Guide</span>
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-                    Next-Generation Corporate & Personal Email Communication Platform
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-3xl">
-                BNX Mail is BETA’s unified enterprise webmail platform engineered for real-time synchronization, enterprise domain protection, and seamless multi-mailbox collaboration. Depending on your organization role, you will log in through one of two distinct account pathways: a delegated <strong>Child Account</strong> or an administrative <strong>Business Account</strong>.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="#interactive-bnx-guide"
-                  className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-sm"
-                >
-                  <Mail className="h-4 w-4" />
-                  <span>Explore Login Guide</span>
-                  <ChevronDown className="h-4 w-4" />
-                </a>
-
-                <a
-                  href="https://www.bnxmail.com/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-xs"
-                >
-                  <span>Launch BNX Mail Web App</span>
-                  <ExternalLink className="h-4 w-4 text-slate-400" />
-                </a>
-              </div>
-            </div>
-
-            {/* Quick Stats / Highlights Box */}
-            <div className="lg:col-span-4 bg-white/90 border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
-                Supported Account Archetypes
-              </h3>
-
-              <div className="space-y-3">
-                <div
-                  onClick={() => { setBnxAccountType('child'); setBnxStep(1); }}
-                  className={`p-3 rounded-xl border transition cursor-pointer flex items-start space-x-3 ${
-                    bnxAccountType === 'child'
-                      ? 'bg-blue-50/80 border-blue-200 shadow-xs'
-                      : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60'
-                  }`}
-                >
-                  <div className="h-8 w-8 rounded-lg bg-blue-100 text-[#004AAD] flex items-center justify-center shrink-0 mt-0.5">
-                    <User className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">Child Account Login</p>
-                    <p className="text-[11px] text-slate-500">For individual staff & personal sub-mailboxes</p>
-                  </div>
-                </div>
-
-                <div
-                  onClick={() => { setBnxAccountType('business'); setBnxStep(1); }}
-                  className={`p-3 rounded-xl border transition cursor-pointer flex items-start space-x-3 ${
-                    bnxAccountType === 'business'
-                      ? 'bg-indigo-50/80 border-indigo-200 shadow-xs'
-                      : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60'
-                  }`}
-                >
-                  <div className="h-8 w-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
-                    <Building className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-slate-900">Business Account Login</p>
-                    <p className="text-[11px] text-slate-500">For company owners, IT admins & domain leads</p>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-[10px] text-slate-400 text-center font-medium">
-                Click an account tier above to immediately load its tailored walkthrough.
+          <section id="steps-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                How Sign In Works in <span className="text-[#004AAD]">4 Simple Steps</span>
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Select any step below to explore instructions, visual preview cards, and safety recommendations.
               </p>
             </div>
-          </div>
-        </div>
 
-        {/* Interactive Account Type Selector Tabs */}
-        <div id="interactive-bnx-guide" className="text-center max-w-3xl mx-auto mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Step-by-Step Login Instructions
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Select your account classification to inspect required credentials, visual screens, and post-login redirection.
-          </p>
-
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mt-6 shadow-inner">
-            <button
-              onClick={() => { setBnxAccountType('child'); setBnxStep(1); }}
-              className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${
-                bnxAccountType === 'child'
-                  ? 'bg-white text-[#004AAD] shadow-sm'
-                  : 'bg-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <User className="h-4 w-4" />
-              <span>A. Child Account Login</span>
-            </button>
-
-            <button
-              onClick={() => { setBnxAccountType('business'); setBnxStep(1); }}
-              className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${
-                bnxAccountType === 'business'
-                  ? 'bg-white text-indigo-700 shadow-sm'
-                  : 'bg-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Building className="h-4 w-4" />
-              <span>B. Business Account Login</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Dynamic Step Progress Indicator Bar */}
-        {(() => {
-          const currentDataset = bnxAccountType === 'child' ? bnxChildSteps : bnxBusinessSteps;
-          const currentStepObj = currentDataset.find(s => s.id === bnxStep) || currentDataset[0];
-          const progressPercent = (bnxStep / currentDataset.length) * 100;
-
-          return (
-            <div className="space-y-6">
-              {/* Step Navigation Pill Badges */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 max-w-5xl mx-auto">
-                {currentDataset.map((s) => {
-                  const isCurrent = bnxStep === s.id;
-                  const isPast = bnxStep > s.id;
+            {/* Step Progress Navigation */}
+            <div role="navigation" aria-label="Authentication walkthrough steps" className="max-w-5xl mx-auto mb-8">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-center gap-3 lg:gap-0">
+                {steps.map((s, idx) => {
+                  const isCurrent = activeStep === s.id;
+                  const isCompleted = activeStep > s.id;
                   return (
-                    <button
-                      key={s.id}
-                      onClick={() => setBnxStep(s.id)}
-                      className={`p-3 sm:p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer border flex flex-col justify-between ${
-                        isCurrent
-                          ? 'bg-white border-[#004AAD] shadow-md scale-[1.02]'
-                          : isPast
-                          ? 'bg-slate-50/90 border-slate-200 text-slate-700 hover:bg-white'
-                          : 'bg-white/60 border-slate-200 text-slate-400 hover:bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-2">
+                    <React.Fragment key={s.id}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveStep(s.id)}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        className="group inline-flex items-center gap-2.5 text-left rounded-xl px-2 py-1.5 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 shrink-0"
+                      >
                         <span
-                          className={`text-[11px] font-black px-2 py-0.5 rounded-full ${
-                            isCurrent
-                              ? 'bg-[#004AAD] text-white'
-                              : isPast
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-slate-100 text-slate-400'
-                          }`}
+                          className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-200 ${isCurrent
+                              ? 'bg-[#0052CC] text-white shadow-xs'
+                              : isCompleted
+                                ? 'bg-[#EAF2FF] text-[#0052CC]'
+                                : 'bg-[#E9EEF5] text-[#64748B] group-hover:bg-slate-200'
+                            }`}
                         >
-                          Step {s.number}
+                          {s.number}
                         </span>
-                        {isPast && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
-                      </div>
-                      <p className={`text-xs sm:text-sm font-bold truncate ${isCurrent ? 'text-[#004AAD]' : 'text-slate-800'}`}>
-                        {s.shortTitle}
-                      </p>
-                    </button>
+                        <span
+                          className={`text-[13px] sm:text-sm whitespace-nowrap transition-colors duration-200 ${isCurrent
+                              ? 'font-bold text-[#0F172A]'
+                              : isCompleted
+                                ? 'font-semibold text-[#0F172A]'
+                                : 'font-medium text-[#64748B] group-hover:text-[#0F172A]'
+                            }`}
+                        >
+                          {s.shortTitle}
+                        </span>
+                        {isCompleted && (
+                          <Check className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2.5} />
+                        )}
+                      </button>
+
+                      {idx < steps.length - 1 && (
+                        <div
+                          aria-hidden="true"
+                          className={`hidden lg:block w-10 xl:w-14 h-px mx-2.5 transition-colors duration-200 ${activeStep > s.id ? 'bg-[#0052CC]/35' : 'bg-[#DCE5F2]'
+                            }`}
+                        />
+                      )}
+                    </React.Fragment>
                   );
                 })}
               </div>
+            </div>
 
-              {/* Progress Line */}
-              <div className="max-w-5xl mx-auto">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-bold mb-1.5 px-1">
-                  <span>{bnxAccountType === 'child' ? 'Child Account Workflow' : 'Business Account Workflow'}</span>
-                  <span>Step {bnxStep} of 4 ({Math.round(progressPercent)}% Completed)</span>
-                </div>
-                <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-[#004AAD] to-blue-400"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${progressPercent}%` }}
-                    transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  />
-                </div>
-              </div>
+            {/* Main Content Container */}
+            <div className="max-w-5xl mx-auto rounded-[20px] bg-white border border-[#DCE5F2] shadow-[0_12px_40px_-14px_rgba(0,82,204,0.10),0_4px_16px_-4px_rgba(15,23,42,0.04)] relative overflow-hidden">
+              {/* Top-right curved light-blue decorative shape */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 220"
+                fill="none"
+                className="pointer-events-none absolute top-0 right-0 w-44 sm:w-56 h-auto"
+              >
+                <path
+                  d="M78 0C106 58 148 92 260 112V0H78Z"
+                  fill="#EAF2FF"
+                />
+                <path
+                  d="M142 0C165 44 198 76 260 88V0H142Z"
+                  fill="#D6E6FD"
+                  fillOpacity="0.65"
+                />
+              </svg>
 
-              {/* Main Interactive Step Card */}
-              <div className="experience-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 max-w-5xl mx-auto">
+              {/* Bottom-left curved light-blue decorative shape */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 360 150"
+                fill="none"
+                className="pointer-events-none absolute bottom-0 left-0 w-56 sm:w-72 h-auto"
+              >
+                <path
+                  d="M0 44C74 44 138 78 214 150H0V44Z"
+                  fill="#D9E8FE"
+                  fillOpacity="0.7"
+                />
+                <path
+                  d="M0 78C86 78 168 106 290 150H0V78Z"
+                  fill="#EAF2FF"
+                />
+              </svg>
+
+              <div className="relative z-10 p-6 sm:p-10 lg:p-12">
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${bnxAccountType}-${bnxStep}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-                  >
-                    {/* Left Column: Instructions & Credentials */}
-                    <div className="lg:col-span-7 space-y-6 text-left">
-                      <div className="flex items-center space-x-2">
-                        <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#004AAD] border border-blue-200">
-                          {bnxAccountType === 'child' ? 'Child Account Login' : 'Business Account Login'}
-                        </span>
-                        <span className="text-xs text-slate-400 font-semibold">
-                          Step {currentStepObj.number} of 04
-                        </span>
-                      </div>
+                  {steps
+                    .filter((s) => s.id === activeStep)
+                    .map((s) => (
+                      <motion.div
+                        key={s.id}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2 }}
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:min-h-[420px]"
+                      >
+                        {/* Left Section: Step Instructions */}
+                        <div className="lg:col-span-6 lg:pr-10 flex flex-col justify-center">
+                          <div>
+                            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAF2FF] text-[#0052CC] text-[11px] font-bold uppercase tracking-[0.06em]">
+                              {s.tag}
+                            </span>
+                          </div>
 
-                      <div className="space-y-1.5">
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                          {currentStepObj.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          {currentStepObj.subtitle}
-                        </p>
-                      </div>
+                          <h3 className="mt-4 text-2xl sm:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight">
+                            {s.title}
+                          </h3>
 
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
-                        {currentStepObj.description}
-                      </p>
+                          <p className="walkthrough-body-text mt-2.5 text-[15px] leading-relaxed">
+                            {s.description}
+                          </p>
 
-                      {/* Required Credentials Box */}
-                      <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-                        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                          <span>Required Login Credentials & Formats</span>
-                          <KeyRound className="h-3.5 w-3.5 text-[#004AAD]" />
-                        </p>
+                          <div className="mt-7 space-y-5">
+                            {s.highlights.map((item, idx) => {
+                              const HighlightIcon = item.icon;
+                              return (
+                                <div key={idx} className="flex items-start gap-3.5">
+                                  <div className="h-10 w-10 rounded-full bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0 mt-0.5">
+                                    <HighlightIcon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                                  </div>
+                                  <div>
+                                    <h4 className="text-[15px] font-semibold text-[#0F172A] leading-snug">
+                                      {item.title}
+                                    </h4>
+                                    <p className="walkthrough-body-text mt-0.5 text-[13px] leading-relaxed">
+                                      {item.desc}
+                                    </p>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
 
-                        <div className="space-y-2">
-                          {currentStepObj.credentials.map((cred, idx) => (
-                            <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs gap-2">
+                        {/* Right Section: Clean White Demonstration Card */}
+                        <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-[#DCE5F2] flex items-center">
+                          <div className="w-full rounded-[16px] bg-white border border-[#E6EDF7] shadow-[0_10px_35px_-10px_rgba(15,23,42,0.08)] p-6 sm:p-7">
+                            {/* Step 1 Preview */}
+                            {s.visualType === 'step1' && (
                               <div>
-                                <span className="font-bold text-slate-800 block sm:inline mr-2">{cred.label}:</span>
-                                <code className="bg-blue-50 text-[#004AAD] px-2 py-0.5 rounded font-mono font-semibold">
-                                  {cred.value}
-                                </code>
-                              </div>
-                              <span className="text-[11px] text-slate-400 font-medium">{cred.hint}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Key Operational Guidelines */}
-                      <div className="space-y-2 pt-1">
-                        <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                          Essential Notes & Safeguards
-                        </p>
-                        {currentStepObj.keyNotes.map((note, idx) => (
-                          <div key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{note}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Next Steps Highlight */}
-                      <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center space-x-2.5 text-xs text-blue-900 font-medium">
-                        <ArrowRight className="h-4 w-4 text-[#004AAD] shrink-0" />
-                        <span><strong>Next step:</strong> {currentStepObj.nextSteps}</span>
-                      </div>
-
-                      {/* Navigation Buttons */}
-                      <div className="pt-2 flex flex-wrap items-center gap-3">
-                        {bnxStep < 4 ? (
-                          <button
-                            onClick={() => setBnxStep(prev => Math.min(prev + 1, 4))}
-                            className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer border-none shadow-sm"
-                          >
-                            <span>Next: Step {bnxStep + 1}</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </button>
-                        ) : (
-                          <a
-                            href="https://www.bnxmail.com/login"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer shadow-sm text-white"
-                          >
-                            <LogIn className="h-3.5 w-3.5" />
-                            <span>Open BNX Mail Login</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-
-                        {bnxStep > 1 && (
-                          <button
-                            onClick={() => setBnxStep(prev => Math.max(prev - 1, 1))}
-                            className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer border-none"
-                          >
-                            Previous Step
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Right Column: Visual Mockup of the BNX Mail UI */}
-                    <div className="lg:col-span-5">
-                      <div className="rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden text-slate-800 text-left">
-                        {/* Browser Chrome Header */}
-                        <div className="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
-                          <div className="flex items-center space-x-1.5">
-                            <div className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                            <div className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                            <div className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                          </div>
-                          <div className="bg-white px-3 py-1 rounded-md text-[10px] font-mono text-slate-500 border border-slate-200/80 truncate max-w-[200px]">
-                            {bnxAccountType === 'child' && bnxStep < 4 && 'https://www.bnxmail.com/login'}
-                            {bnxAccountType === 'child' && bnxStep === 4 && 'https://www.bnxmail.com/inbox'}
-                            {bnxAccountType === 'business' && bnxStep < 3 && 'https://www.bnxmail.com/login'}
-                            {bnxAccountType === 'business' && bnxStep === 3 && 'https://www.bnxmail.com/signup/business-onboarding'}
-                            {bnxAccountType === 'business' && bnxStep === 4 && 'https://www.bnxmail.com/inbox?mode=all'}
-                          </div>
-                          <Lock className="h-3 w-3 text-emerald-600" />
-                        </div>
-
-                        {/* Interactive Screen Content Based on ScreenType */}
-                        <div className="p-6 bg-slate-50/50">
-                          {/* Child Step 1: Portal & Email Input */}
-                          {currentStepObj.screenType === 'child_step1' && (
-                            <div className="space-y-4">
-                              <div className="text-center space-y-1">
-                                <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
-                                <h4 className="text-base font-extrabold text-slate-900">Welcome Back</h4>
-                                <p className="text-xs text-slate-500">Securely access your BNX Mail account</p>
-                              </div>
-
-                              <div className="space-y-3 pt-2">
-                                <div>
-                                  <label className="text-xs font-bold text-slate-700 block mb-1">Email Address</label>
-                                  <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 shadow-xs flex items-center justify-between">
-                                    <span>alex.turner@bnxmail.com</span>
-                                    <span className="text-[10px] bg-blue-100 text-[#004AAD] px-1.5 py-0.5 rounded font-sans font-bold">Auto-completed</span>
-                                  </div>
-                                </div>
-
-                                <div>
-                                  <label className="text-xs font-bold text-slate-400 block mb-1">Password</label>
-                                  <div className="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-400">
-                                    ••••••••••••
-                                  </div>
-                                </div>
-
-                                <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-100 text-[11px] text-blue-800">
-                                  💡 <strong>Child Account tip:</strong> You can enter just your username; the system will append @bnxmail.com automatically.
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Child Step 2: Password & Stay Signed In */}
-                          {currentStepObj.screenType === 'child_step2' && (
-                            <div className="space-y-4">
-                              <div className="text-center space-y-1">
-                                <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
-                                <h4 className="text-base font-extrabold text-slate-900">Password Entry</h4>
-                                <p className="text-xs text-slate-500">alex.turner@bnxmail.com</p>
-                              </div>
-
-                              <div className="space-y-3 pt-1">
-                                <div>
-                                  <label className="text-xs font-bold text-slate-700 block mb-1">Password</label>
-                                  <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 flex items-center justify-between shadow-xs">
-                                    <span>P@ssw0rd2026!Secure</span>
-                                    <span className="text-slate-400 text-xs font-semibold">Hide</span>
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center justify-between text-xs">
-                                  <label className="flex items-center space-x-2 text-slate-700 cursor-pointer">
-                                    <input type="checkbox" defaultChecked className="rounded text-[#004AAD] focus:ring-blue-500 h-3.5 w-3.5" />
-                                    <span>Stay signed in</span>
-                                  </label>
-                                  <span className="text-[#004AAD] font-bold hover:underline cursor-pointer">Forgot password?</span>
-                                </div>
-
-                                <button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-md cursor-default">
-                                  Sign In →
-                                </button>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Child Step 3: Two-Factor Prompt */}
-                          {currentStepObj.screenType === 'child_step3' && (
-                            <div className="space-y-4 text-center py-2">
-                              <div className="h-12 w-12 rounded-2xl bg-blue-100 text-[#004AAD] flex items-center justify-center mx-auto">
-                                <Shield className="h-6 w-6" />
-                              </div>
-
-                              <div className="space-y-1">
-                                <h4 className="text-base font-extrabold text-slate-900">Two-Factor Authentication</h4>
-                                <p className="text-xs text-slate-500">Enter the 6-digit code from your Authenticator app</p>
-                              </div>
-
-                              <div className="flex justify-center space-x-2 py-2">
-                                {['5', '8', '2', '9', '1', '4'].map((digit, i) => (
-                                  <div key={i} className="h-10 w-8 rounded-lg bg-white border-2 border-blue-400 text-slate-900 font-mono text-sm font-bold flex items-center justify-center shadow-xs">
-                                    {digit}
-                                  </div>
-                                ))}
-                              </div>
-
-                              <div className="text-[11px] text-slate-500 space-y-1">
-                                <p className="text-[#004AAD] font-bold cursor-pointer hover:underline">Use Backup Recovery Code</p>
-                                <p className="text-slate-400">Codes cycle every 30 seconds</p>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Child Step 4: Inbox Redirection */}
-                          {currentStepObj.screenType === 'child_step4' && (
-                            <div className="space-y-3">
-                              <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
-                                <div className="flex items-center space-x-2">
-                                  <div className="h-7 w-7 rounded-lg bg-[#004AAD] text-white flex items-center justify-center font-bold text-xs">
-                                    AT
+                                <div className="flex items-start gap-3.5 mb-6">
+                                  <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                                    <LogIn className="h-5 w-5" strokeWidth={1.9} />
                                   </div>
                                   <div>
-                                    <p className="font-bold text-slate-800 leading-tight">alex.turner@bnxmail.com</p>
-                                    <span className="text-[10px] text-emerald-600 font-bold">Child Mailbox Active</span>
+                                    <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                                      Access B2Auth Gateway
+                                    </h4>
+                                    <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                                      Select Sign In from the top BETA navigation bar.
+                                    </p>
                                   </div>
                                 </div>
-                                <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Online</span>
-                              </div>
 
-                              <div className="bg-white rounded-xl border border-slate-200 p-3 space-y-2">
-                                <div className="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
-                                  <span className="font-bold text-[#004AAD] flex items-center gap-1.5">
-                                    <Inbox className="h-3.5 w-3.5" />
-                                    Inbox
+                                <div className="space-y-4">
+                                  <div className="p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between">
+                                    <div className="flex items-center gap-2.5">
+                                      <div className="h-7 w-7 rounded-lg bg-[#0052CC] text-white text-xs font-bold flex items-center justify-center">
+                                        B
+                                      </div>
+                                      <span className="text-xs font-semibold text-[#0F172A]">
+                                        BETA Header Navigation
+                                      </span>
+                                    </div>
+                                    <div className="px-3 py-1.5 rounded-lg bg-[#0052CC] text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                                      <LogIn className="h-3.5 w-3.5" strokeWidth={2} />
+                                      <span>Sign In</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="p-4 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] space-y-1.5">
+                                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0052CC]">
+                                      <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
+                                      <span>Tip for Visitors</span>
+                                    </div>
+                                    <p className="walkthrough-body-text text-xs leading-relaxed">
+                                      The Experience button is displayed next to Sign In while logged out. Once authenticated, it transforms into your personal profile avatar.
+                                    </p>
+                                  </div>
+
+                                  <div className="text-center pt-1">
+                                    <span className="text-xs font-medium text-[#0052CC]">
+                                      Redirects securely via OAuth 2.0 to B2Auth
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Step 2 Preview: Credential Verification */}
+                            {s.visualType === 'step2' && (
+                              <div>
+                                <div className="flex items-start gap-3.5 mb-6">
+                                  <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                                    <Users className="h-5 w-5" strokeWidth={1.9} />
+                                  </div>
+                                  <div>
+                                    <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                                      Verify Your Credentials
+                                    </h4>
+                                    <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                                      Enter your corporate email and password to continue.
+                                    </p>
+                                  </div>
+                                </div>
+
+                                <div className="space-y-4">
+                                  <div>
+                                    <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                                      Corporate or Candidate Email
+                                    </span>
+                                    <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm">
+                                      <Mail className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                      <span className="truncate text-[#64748B]">e.g., name@bnxmail.com</span>
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                                      Password
+                                    </span>
+                                    <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2.5 text-sm">
+                                      <div className="flex items-center gap-2.5 min-w-0">
+                                        <Lock className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                        <span className={showPreviewPassword ? 'font-mono text-xs text-[#0F172A]' : 'text-[#64748B]'}>
+                                          {showPreviewPassword ? '••••••••••••' : 'Enter your password'}
+                                        </span>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => setShowPreviewPassword((prev) => !prev)}
+                                        aria-label={showPreviewPassword ? 'Hide password preview' : 'Show password preview'}
+                                        className="text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
+                                      >
+                                        {showPreviewPassword ? (
+                                          <EyeOff className="h-4 w-4" strokeWidth={1.8} />
+                                        ) : (
+                                          <Eye className="h-4 w-4" strokeWidth={1.8} />
+                                        )}
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    className="w-full h-11 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] text-white text-sm font-semibold transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-default mt-1"
+                                  >
+                                    <span>Verify Credentials</span>
+                                    <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                                  </button>
+
+                                  <div className="text-center pt-1">
+                                    <span className="text-xs font-semibold text-[#0052CC] underline underline-offset-2">
+                                      Forgot your password?
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Step 3 Preview: MFA Verification */}
+                            {s.visualType === 'step3' && (
+                              <div>
+                                <div className="flex items-start gap-3.5 mb-6">
+                                  <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                                    <Shield className="h-5 w-5" strokeWidth={1.9} />
+                                  </div>
+                                  <div>
+                                    <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                                      Two-Factor Authentication
+                                    </h4>
+                                    <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                                      Enter your 6-digit verification passcode to continue.
+                                    </p>
+                                  </div>
+                                </div>
+
+                                <div className="space-y-4">
+                                  <div className="grid grid-cols-6 gap-2">
+                                    {['8', '4', '2', '9', '1', '7'].map((digit, idx) => (
+                                      <div
+                                        key={idx}
+                                        className="h-12 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] text-[#0F172A] font-mono text-base font-bold flex items-center justify-center"
+                                      >
+                                        {digit}
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  <div className="p-3.5 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] flex items-center justify-center gap-2 text-xs font-medium text-[#0F172A]">
+                                    <CheckCircle2 className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2} />
+                                    <span>Cryptographic token verified successfully</span>
+                                  </div>
+
+                                  <div className="text-center pt-1">
+                                    <span className="text-xs font-medium text-[#475569]">
+                                      One-time security code expires in 30 seconds
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Step 4 Preview: Account Access */}
+                            {s.visualType === 'step4' && (
+                              <div>
+                                <div className="flex items-center justify-between p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] mb-4">
+                                  <div className="flex items-center gap-3">
+                                    <div className="h-10 w-10 rounded-full bg-[#0052CC] text-white text-sm font-bold flex items-center justify-center shrink-0">
+                                      M
+                                    </div>
+                                    <div>
+                                      <h4 className="text-sm font-bold text-[#0F172A] leading-tight">
+                                        Monica (Candidate)
+                                      </h4>
+                                      <span className="text-xs font-medium text-[#0052CC]">
+                                        Active Session
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <span className="text-[11px] font-semibold bg-[#EAF2FF] text-[#0052CC] px-2.5 py-1 rounded-full">
+                                    Authenticated
                                   </span>
-                                  <span className="bg-blue-100 text-[#004AAD] text-[10px] px-1.5 py-0.2 rounded font-bold">3 New</span>
                                 </div>
 
-                                <div className="space-y-1 text-xs">
-                                  <div className="p-1.5 rounded bg-blue-50/60 font-semibold text-slate-800 flex justify-between">
-                                    <span className="truncate">HR Team • Welcome to BNX</span>
-                                    <span className="text-slate-400 text-[10px] shrink-0">10:45 AM</span>
+                                <div className="space-y-2.5">
+                                  <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
+                                    <span className="text-[#475569] font-medium">Application Status</span>
+                                    <span className="text-[#0F172A] font-semibold">Round 2 Interview</span>
                                   </div>
-                                  <div className="p-1.5 rounded bg-slate-50 text-slate-600 flex justify-between">
-                                    <span className="truncate">IT Support • Security Policy</span>
-                                    <span className="text-slate-400 text-[10px] shrink-0">Yesterday</span>
+                                  <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
+                                    <span className="text-[#475569] font-medium">Unread Notifications</span>
+                                    <span className="text-[#0052CC] font-semibold">2 Updates</span>
                                   </div>
-                                </div>
-                              </div>
-
-                              <p className="text-[10px] text-center text-slate-400">
-                                Next steps: Read messages, compose with rich formatting, and manage personal tags.
-                              </p>
-                            </div>
-                          )}
-
-                          {/* Business Step 1: Corporate Domain Address */}
-                          {currentStepObj.screenType === 'business_step1' && (
-                            <div className="space-y-4">
-                              <div className="text-center space-y-1">
-                                <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
-                                <h4 className="text-base font-extrabold text-slate-900">Organization Login</h4>
-                                <span className="inline-block bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase">
-                                  Enterprise Gateway
-                                </span>
-                              </div>
-
-                              <div className="space-y-3 pt-1">
-                                <div>
-                                  <label className="text-xs font-bold text-slate-700 block mb-1">Corporate Admin Email</label>
-                                  <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-indigo-600 text-xs font-mono text-slate-800 shadow-xs flex items-center justify-between">
-                                    <span>admin@acme-enterprises.com</span>
-                                    <Globe className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+                                  <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
+                                    <span className="text-[#475569] font-medium">Ecosystem Workspace</span>
+                                    <span className="text-[#0F172A] font-semibold">BNXMail Connected</span>
                                   </div>
                                 </div>
 
-                                <div>
-                                  <label className="text-xs font-bold text-slate-400 block mb-1">Master Password</label>
-                                  <div className="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-400">
-                                    ••••••••••••••••
-                                  </div>
-                                </div>
-
-                                <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-900">
-                                  🏢 <strong>Corporate Domain:</strong> Business accounts support custom domain records and organization-wide admin authentication.
-                                </div>
+                                <p className="walkthrough-body-text mt-4 text-xs text-center">
+                                  Logged-in users have personalized navbar access and full application control.
+                                </p>
                               </div>
-                            </div>
-                          )}
-
-                          {/* Business Step 2: Admin MFA Security */}
-                          {currentStepObj.screenType === 'business_step2' && (
-                            <div className="space-y-4 text-center py-2">
-                              <div className="h-12 w-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto">
-                                <Shield className="h-6 w-6" />
-                              </div>
-
-                              <div className="space-y-1">
-                                <h4 className="text-base font-extrabold text-slate-900">Admin Security Verification</h4>
-                                <p className="text-xs text-slate-500">Mandatory hardware or Authenticator TOTP token</p>
-                              </div>
-
-                              <div className="flex justify-center space-x-2 py-2">
-                                {['7', '1', '9', '3', '8', '4'].map((digit, i) => (
-                                  <div key={i} className="h-10 w-8 rounded-lg bg-white border-2 border-indigo-500 text-slate-900 font-mono text-sm font-bold flex items-center justify-center shadow-xs">
-                                    {digit}
-                                  </div>
-                                ))}
-                              </div>
-
-                              <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 font-semibold flex items-center justify-center gap-1.5">
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                                <span>Administrative Token Verified (TLS 1.3)</span>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Business Step 3: Domain Onboarding Check */}
-                          {currentStepObj.screenType === 'business_step3' && (
-                            <div className="space-y-3">
-                              <div className="text-center space-y-1 pb-1">
-                                <h4 className="text-sm font-extrabold text-slate-900">Domain Onboarding Wizard</h4>
-                                <p className="text-[11px] text-slate-500">acme-enterprises.com DNS Configuration</p>
-                              </div>
-
-                              <div className="space-y-2 text-xs">
-                                <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                                  <div>
-                                    <span className="font-bold text-slate-800 block">MX Record (Mail Routing)</span>
-                                    <span className="text-[10px] text-slate-400 font-mono">mx1.bnxmail.com (Pri: 10)</span>
-                                  </div>
-                                  <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Verified</span>
-                                </div>
-
-                                <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                                  <div>
-                                    <span className="font-bold text-slate-800 block">SPF Protection (TXT)</span>
-                                    <span className="text-[10px] text-slate-400 font-mono">v=spf1 include:_spf.bnxmail.com</span>
-                                  </div>
-                                  <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Verified</span>
-                                </div>
-
-                                <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
-                                  <div>
-                                    <span className="font-bold text-slate-800 block">DKIM Cryptographic Key</span>
-                                    <span className="text-[10px] text-slate-400 font-mono">2048-bit RSA Active</span>
-                                  </div>
-                                  <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Enabled</span>
-                                </div>
-                              </div>
-
-                              <p className="text-[10px] text-center text-slate-400 pt-1">
-                                Automatically checked during first login (`onboarded === false`).
-                              </p>
-                            </div>
-                          )}
-
-                          {/* Business Step 4: All Inbox & Admin Dashboard */}
-                          {currentStepObj.screenType === 'business_step4' && (
-                            <div className="space-y-3">
-                              <div className="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-between text-xs">
-                                <div>
-                                  <span className="font-bold text-indigo-900 block">All Inbox Mode Active</span>
-                                  <span className="text-[10px] text-indigo-600">3 Department Mailboxes Unified</span>
-                                </div>
-                                <span className="bg-indigo-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Master Admin</span>
-                              </div>
-
-                              <div className="space-y-1.5 text-xs">
-                                <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
-                                  <span className="font-semibold text-slate-800">📥 sales@acme-enterprises.com</span>
-                                  <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">12 msgs</span>
-                                </div>
-                                <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
-                                  <span className="font-semibold text-slate-800">📥 support@acme-enterprises.com</span>
-                                  <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">8 msgs</span>
-                                </div>
-                                <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
-                                  <span className="font-semibold text-slate-800">📥 admin@acme-enterprises.com</span>
-                                  <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">3 msgs</span>
-                                </div>
-                              </div>
-
-                              <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
-                                <span>Sub-Account Quota: <strong>5 / 20 Active</strong></span>
-                                <span className="text-indigo-600 font-bold hover:underline cursor-pointer">+ Provision User</span>
-                              </div>
-                            </div>
-                          )}
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  </motion.div>
+                      </motion.div>
+                    ))}
                 </AnimatePresence>
               </div>
+            </div>
 
-              {/* Account Type Comparison & Quick Reference Matrix */}
-              <div className="max-w-5xl mx-auto pt-8">
-                <div className="experience-glass-card rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-xs">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center space-x-2">
-                    <Briefcase className="h-5 w-5 text-[#004AAD]" />
-                    <span>Quick Reference: Child Account vs Business Account</span>
+            {/* Bottom Navigation Outside Main Container */}
+            {(() => {
+              const nextStep = steps.find((item) => item.id === activeStep + 1);
+              return (
+                <div className="max-w-5xl mx-auto mt-6 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  {activeStep > 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(activeStep - 1)}
+                      className="h-11 px-5 rounded-[12px] bg-white hover:bg-[#F5F8FC] border border-[#DCE5F2] hover:border-[#0052CC]/35 text-[#0052CC] text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
+                    >
+                      <ArrowLeft className="h-4 w-4 text-[#0052CC]" strokeWidth={2} />
+                      <span>Previous Step</span>
+                    </button>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
+
+                  {activeStep < 4 && nextStep ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(activeStep + 1)}
+                      className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
+                    >
+                      <span>Next: {nextStep.shortTitle}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleStartSignIn}
+                      className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
+                    >
+                      <LogIn className="h-4 w-4" strokeWidth={2} />
+                      <span>Ready to Sign In</span>
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
+          </section>
+
+          {/* ========================================================================= */}
+          {/* NEW SECTION: BNX Mail Interactive Login Guide */}
+          {/* ========================================================================= */}
+          <section id="bnx-mail-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 border-t border-slate-200/80 mt-6">
+
+            {/* BNX Mail Section Introduction Banner */}
+            <div className="experience-glass-card rounded-3xl p-8 sm:p-10 mb-12 bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 border border-blue-100 shadow-sm relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="lg:col-span-8 space-y-4 text-left">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#004AAD] text-xs font-extrabold uppercase tracking-wider">
+                      <Sparkles className="h-3.5 w-3.5 text-[#004AAD]" />
+                      <span>Official Platform Guide</span>
+                    </span>
+                    <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                      <Shield className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>Real-Time Collaborative Email</span>
+                    </span>
+                  </div>
+
+                  <div className="flex items-center space-x-4 pt-1">
+                    <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex items-center justify-center shrink-0">
+                      <img src="/bnx_mail_logo.png" alt="BNX Mail" className="h-full w-full object-contain" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                        BNX Mail <span className="text-[#004AAD]">Login Guide</span>
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+                        Next-Generation Corporate & Personal Email Communication Platform
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-3xl">
+                    BNX Mail is BETA’s unified enterprise webmail platform engineered for real-time synchronization, enterprise domain protection, and seamless multi-mailbox collaboration. Depending on your organization role, you will log in through one of two distinct account pathways: a delegated <strong>Child Account</strong> or an administrative <strong>Business Account</strong>.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href="#interactive-bnx-guide"
+                      className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-sm"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Explore Login Guide</span>
+                      <ChevronDown className="h-4 w-4" />
+                    </a>
+
+                    <a
+                      href="https://www.bnxmail.com/login"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-xs"
+                    >
+                      <span>Launch BNX Mail Web App</span>
+                      <ExternalLink className="h-4 w-4 text-slate-400" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Quick Stats / Highlights Box */}
+                <div className="lg:col-span-4 bg-white/90 border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                    Supported Account Archetypes
                   </h3>
 
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                      <thead>
-                        <tr className="border-b border-slate-200 text-slate-400 font-bold uppercase text-[11px]">
-                          <th className="py-2.5 px-3">Feature & Capability</th>
-                          <th className="py-2.5 px-3 text-[#004AAD]">Child Account</th>
-                          <th className="py-2.5 px-3 text-indigo-700">Business Account</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 text-slate-700">
-                        <tr>
-                          <td className="py-2.5 px-3 font-semibold text-slate-800">Credential Format</td>
-                          <td className="py-2.5 px-3">user@bnxmail.com or username</td>
-                          <td className="py-2.5 px-3">admin@yourcompany.com (Custom Domain)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-3 font-semibold text-slate-800">Landing Location</td>
-                          <td className="py-2.5 px-3">Direct to /inbox (Assigned Mailbox)</td>
-                          <td className="py-2.5 px-3">/inbox (All Inbox Mode) or /business-onboarding</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-3 font-semibold text-slate-800">All Inbox Access</td>
-                          <td className="py-2.5 px-3 text-slate-400">Disabled (Personal Scope)</td>
-                          <td className="py-2.5 px-3 text-emerald-600 font-bold">Enabled (Unified Enterprise Scope)</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-3 font-semibold text-slate-800">User Management</td>
-                          <td className="py-2.5 px-3 text-slate-400">None (Managed by Parent)</td>
-                          <td className="py-2.5 px-3">Provision & Delete Child Mailboxes</td>
-                        </tr>
-                        <tr>
-                          <td className="py-2.5 px-3 font-semibold text-slate-800">Domain Verification</td>
-                          <td className="py-2.5 px-3 text-slate-400">Pre-configured</td>
-                          <td className="py-2.5 px-3">Manage DNS MX, SPF & DKIM Records</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <div className="space-y-3">
+                    <div
+                      onClick={() => { setBnxAccountType('child'); setBnxStep(1); }}
+                      className={`p-3 rounded-xl border transition cursor-pointer flex items-start space-x-3 ${bnxAccountType === 'child'
+                          ? 'bg-blue-50/80 border-blue-200 shadow-xs'
+                          : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60'
+                        }`}
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-blue-100 text-[#004AAD] flex items-center justify-center shrink-0 mt-0.5">
+                        <User className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Child Account Login</p>
+                        <p className="text-[11px] text-slate-500">For individual staff & personal sub-mailboxes</p>
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => { setBnxAccountType('business'); setBnxStep(1); }}
+                      className={`p-3 rounded-xl border transition cursor-pointer flex items-start space-x-3 ${bnxAccountType === 'business'
+                          ? 'bg-indigo-50/80 border-indigo-200 shadow-xs'
+                          : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60'
+                        }`}
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <Building className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Business Account Login</p>
+                        <p className="text-[11px] text-slate-500">For company owners, IT admins & domain leads</p>
+                      </div>
+                    </div>
                   </div>
+
+                  <p className="text-[10px] text-slate-400 text-center font-medium">
+                    Click an account tier above to immediately load its tailored walkthrough.
+                  </p>
                 </div>
               </div>
             </div>
-          );
-        })()}
 
-      </section>
+            {/* Interactive Account Type Selector Tabs */}
+            <div id="interactive-bnx-guide" className="text-center max-w-3xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Step-by-Step Login Instructions
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                Select your account classification to inspect required credentials, visual screens, and post-login redirection.
+              </p>
 
-      {/* Why BETA Single Sign-On (Benefits Grid) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Enterprise Security Built for Seamless Collaboration
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Learn why BETA combines authentication across all enterprise and recruitment touchpoints.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
-            <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#004AAD] flex items-center justify-center">
-              <Zap className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">Zero Password Fatigue</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              Say goodbye to juggling multiple login portals for careers, assessments, and webmail. One identity unlocks your complete BETA experience.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <Shield className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">Automated Threat Mitigation</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              Continuous session auditing and dynamic token refreshes guard against session hijacking, credential stuffing, and replay attacks.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
-            <div className="h-10 w-10 rounded-xl bg-cyan-50 text-cyan-800 flex items-center justify-center">
-              <FileCheck2 className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold text-slate-900">Live Application Tracking</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              Applied for an opening? Log in with your application email to see upcoming interview slots, recruiter notes, and assessment scores live.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Frequently Asked Questions */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold mb-3">
-            <HelpCircle className="h-3.5 w-3.5 text-[#004AAD]" />
-            <span>Got Questions?</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-2">
-            Clear answers to common questions regarding account authentication and login verification.
-          </p>
-        </div>
-
-        <div className="space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs overflow-hidden transition-all duration-200"
-              >
+              <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mt-6 shadow-inner">
                 <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between space-x-4 cursor-pointer border-none bg-transparent"
-                >
-                  <span className="text-sm sm:text-base font-bold text-slate-900">{faq.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-slate-400 shrink-0 transform transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#004AAD]' : ''
+                  onClick={() => { setBnxAccountType('child'); setBnxStep(1); }}
+                  className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${bnxAccountType === 'child'
+                      ? 'bg-white text-[#004AAD] shadow-sm'
+                      : 'bg-transparent text-slate-600 hover:text-slate-900'
                     }`}
-                  />
+                >
+                  <User className="h-4 w-4" />
+                  <span>A. Child Account Login</span>
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </div>
-                )}
+
+                <button
+                  onClick={() => { setBnxAccountType('business'); setBnxStep(1); }}
+                  className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${bnxAccountType === 'business'
+                      ? 'bg-white text-indigo-700 shadow-sm'
+                      : 'bg-transparent text-slate-600 hover:text-slate-900'
+                    }`}
+                >
+                  <Building className="h-4 w-4" />
+                  <span>B. Business Account Login</span>
+                </button>
               </div>
-            );
-          })}
+            </div>
+
+            {/* Dynamic Step Progress Indicator Bar */}
+            {(() => {
+              const currentDataset = bnxAccountType === 'child' ? bnxChildSteps : bnxBusinessSteps;
+              const currentStepObj = currentDataset.find(s => s.id === bnxStep) || currentDataset[0];
+              const progressPercent = (bnxStep / currentDataset.length) * 100;
+
+              return (
+                <div className="space-y-6">
+                  {/* Step Navigation Pill Badges */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 max-w-5xl mx-auto">
+                    {currentDataset.map((s) => {
+                      const isCurrent = bnxStep === s.id;
+                      const isPast = bnxStep > s.id;
+                      return (
+                        <button
+                          key={s.id}
+                          onClick={() => setBnxStep(s.id)}
+                          className={`p-3 sm:p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer border flex flex-col justify-between ${isCurrent
+                              ? 'bg-white border-[#004AAD] shadow-md scale-[1.02]'
+                              : isPast
+                                ? 'bg-slate-50/90 border-slate-200 text-slate-700 hover:bg-white'
+                                : 'bg-white/60 border-slate-200 text-slate-400 hover:bg-white'
+                            }`}
+                        >
+                          <div className="flex items-center justify-between mb-2">
+                            <span
+                              className={`text-[11px] font-black px-2 py-0.5 rounded-full ${isCurrent
+                                  ? 'bg-[#004AAD] text-white'
+                                  : isPast
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-slate-100 text-slate-400'
+                                }`}
+                            >
+                              Step {s.number}
+                            </span>
+                            {isPast && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                          </div>
+                          <p className={`text-xs sm:text-sm font-bold truncate ${isCurrent ? 'text-[#004AAD]' : 'text-slate-800'}`}>
+                            {s.shortTitle}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Progress Line */}
+                  <div className="max-w-5xl mx-auto">
+                    <div className="flex items-center justify-between text-xs text-slate-400 font-bold mb-1.5 px-1">
+                      <span>{bnxAccountType === 'child' ? 'Child Account Workflow' : 'Business Account Workflow'}</span>
+                      <span>Step {bnxStep} of 4 ({Math.round(progressPercent)}% Completed)</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
+                      <motion.div
+                        className="h-full bg-gradient-to-r from-[#004AAD] to-blue-400"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${progressPercent}%` }}
+                        transition={{ duration: 0.35, ease: 'easeInOut' }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Main Interactive Step Card */}
+                  <div className="experience-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 max-w-5xl mx-auto">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`${bnxAccountType}-${bnxStep}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.3 }}
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                      >
+                        {/* Left Column: Instructions & Credentials */}
+                        <div className="lg:col-span-7 space-y-6 text-left">
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#004AAD] border border-blue-200">
+                              {bnxAccountType === 'child' ? 'Child Account Login' : 'Business Account Login'}
+                            </span>
+                            <span className="text-xs text-slate-400 font-semibold">
+                              Step {currentStepObj.number} of 04
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                              {currentStepObj.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                              {currentStepObj.subtitle}
+                            </p>
+                          </div>
+
+                          <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+                            {currentStepObj.description}
+                          </p>
+
+                          {/* Required Credentials Box */}
+                          <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Required Login Credentials & Formats</span>
+                              <KeyRound className="h-3.5 w-3.5 text-[#004AAD]" />
+                            </p>
+
+                            <div className="space-y-2">
+                              {currentStepObj.credentials.map((cred, idx) => (
+                                <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs gap-2">
+                                  <div>
+                                    <span className="font-bold text-slate-800 block sm:inline mr-2">{cred.label}:</span>
+                                    <code className="bg-blue-50 text-[#004AAD] px-2 py-0.5 rounded font-mono font-semibold">
+                                      {cred.value}
+                                    </code>
+                                  </div>
+                                  <span className="text-[11px] text-slate-400 font-medium">{cred.hint}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Key Operational Guidelines */}
+                          <div className="space-y-2 pt-1">
+                            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                              Essential Notes & Safeguards
+                            </p>
+                            {currentStepObj.keyNotes.map((note, idx) => (
+                              <div key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700">
+                                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{note}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Next Steps Highlight */}
+                          <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center space-x-2.5 text-xs text-blue-900 font-medium">
+                            <ArrowRight className="h-4 w-4 text-[#004AAD] shrink-0" />
+                            <span><strong>Next step:</strong> {currentStepObj.nextSteps}</span>
+                          </div>
+
+                          {/* Navigation Buttons */}
+                          <div className="pt-2 flex flex-wrap items-center gap-3">
+                            {bnxStep < 4 ? (
+                              <button
+                                onClick={() => setBnxStep(prev => Math.min(prev + 1, 4))}
+                                className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer border-none shadow-sm"
+                              >
+                                <span>Next: Step {bnxStep + 1}</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            ) : (
+                              <a
+                                href="https://www.bnxmail.com/login"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer shadow-sm text-white"
+                              >
+                                <LogIn className="h-3.5 w-3.5" />
+                                <span>Open BNX Mail Login</span>
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+
+                            {bnxStep > 1 && (
+                              <button
+                                onClick={() => setBnxStep(prev => Math.max(prev - 1, 1))}
+                                className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer border-none"
+                              >
+                                Previous Step
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Right Column: Visual Mockup of the BNX Mail UI */}
+                        <div className="lg:col-span-5">
+                          <div className="rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden text-slate-800 text-left">
+                            {/* Browser Chrome Header */}
+                            <div className="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                              <div className="flex items-center space-x-1.5">
+                                <div className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                                <div className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                                <div className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                              </div>
+                              <div className="bg-white px-3 py-1 rounded-md text-[10px] font-mono text-slate-500 border border-slate-200/80 truncate max-w-[200px]">
+                                {bnxAccountType === 'child' && bnxStep < 4 && 'https://www.bnxmail.com/login'}
+                                {bnxAccountType === 'child' && bnxStep === 4 && 'https://www.bnxmail.com/inbox'}
+                                {bnxAccountType === 'business' && bnxStep < 3 && 'https://www.bnxmail.com/login'}
+                                {bnxAccountType === 'business' && bnxStep === 3 && 'https://www.bnxmail.com/signup/business-onboarding'}
+                                {bnxAccountType === 'business' && bnxStep === 4 && 'https://www.bnxmail.com/inbox?mode=all'}
+                              </div>
+                              <Lock className="h-3 w-3 text-emerald-600" />
+                            </div>
+
+                            {/* Interactive Screen Content Based on ScreenType */}
+                            <div className="p-6 bg-slate-50/50">
+                              {/* Child Step 1: Portal & Email Input */}
+                              {currentStepObj.screenType === 'child_step1' && (
+                                <div className="space-y-4">
+                                  <div className="text-center space-y-1">
+                                    <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Welcome Back</h4>
+                                    <p className="text-xs text-slate-500">Securely access your BNX Mail account</p>
+                                  </div>
+
+                                  <div className="space-y-3 pt-2">
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-700 block mb-1">Email Address</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 shadow-xs flex items-center justify-between">
+                                        <span>alex.turner@bnxmail.com</span>
+                                        <span className="text-[10px] bg-blue-100 text-[#004AAD] px-1.5 py-0.5 rounded font-sans font-bold">Auto-completed</span>
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-400 block mb-1">Password</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-400">
+                                        ••••••••••••
+                                      </div>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-100 text-[11px] text-blue-800">
+                                      💡 <strong>Child Account tip:</strong> You can enter just your username; the system will append @bnxmail.com automatically.
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Child Step 2: Password & Stay Signed In */}
+                              {currentStepObj.screenType === 'child_step2' && (
+                                <div className="space-y-4">
+                                  <div className="text-center space-y-1">
+                                    <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Password Entry</h4>
+                                    <p className="text-xs text-slate-500">alex.turner@bnxmail.com</p>
+                                  </div>
+
+                                  <div className="space-y-3 pt-1">
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-700 block mb-1">Password</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 flex items-center justify-between shadow-xs">
+                                        <span>P@ssw0rd2026!Secure</span>
+                                        <span className="text-slate-400 text-xs font-semibold">Hide</span>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between text-xs">
+                                      <label className="flex items-center space-x-2 text-slate-700 cursor-pointer">
+                                        <input type="checkbox" defaultChecked className="rounded text-[#004AAD] focus:ring-blue-500 h-3.5 w-3.5" />
+                                        <span>Stay signed in</span>
+                                      </label>
+                                      <span className="text-[#004AAD] font-bold hover:underline cursor-pointer">Forgot password?</span>
+                                    </div>
+
+                                    <button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-md cursor-default">
+                                      Sign In →
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Child Step 3: Two-Factor Prompt */}
+                              {currentStepObj.screenType === 'child_step3' && (
+                                <div className="space-y-4 text-center py-2">
+                                  <div className="h-12 w-12 rounded-2xl bg-blue-100 text-[#004AAD] flex items-center justify-center mx-auto">
+                                    <Shield className="h-6 w-6" />
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <h4 className="text-base font-extrabold text-slate-900">Two-Factor Authentication</h4>
+                                    <p className="text-xs text-slate-500">Enter the 6-digit code from your Authenticator app</p>
+                                  </div>
+
+                                  <div className="flex justify-center space-x-2 py-2">
+                                    {['5', '8', '2', '9', '1', '4'].map((digit, i) => (
+                                      <div key={i} className="h-10 w-8 rounded-lg bg-white border-2 border-blue-400 text-slate-900 font-mono text-sm font-bold flex items-center justify-center shadow-xs">
+                                        {digit}
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  <div className="text-[11px] text-slate-500 space-y-1">
+                                    <p className="text-[#004AAD] font-bold cursor-pointer hover:underline">Use Backup Recovery Code</p>
+                                    <p className="text-slate-400">Codes cycle every 30 seconds</p>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Child Step 4: Inbox Redirection */}
+                              {currentStepObj.screenType === 'child_step4' && (
+                                <div className="space-y-3">
+                                  <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+                                    <div className="flex items-center space-x-2">
+                                      <div className="h-7 w-7 rounded-lg bg-[#004AAD] text-white flex items-center justify-center font-bold text-xs">
+                                        AT
+                                      </div>
+                                      <div>
+                                        <p className="font-bold text-slate-800 leading-tight">alex.turner@bnxmail.com</p>
+                                        <span className="text-[10px] text-emerald-600 font-bold">Child Mailbox Active</span>
+                                      </div>
+                                    </div>
+                                    <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Online</span>
+                                  </div>
+
+                                  <div className="bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+                                    <div className="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
+                                      <span className="font-bold text-[#004AAD] flex items-center gap-1.5">
+                                        <Inbox className="h-3.5 w-3.5" />
+                                        Inbox
+                                      </span>
+                                      <span className="bg-blue-100 text-[#004AAD] text-[10px] px-1.5 py-0.2 rounded font-bold">3 New</span>
+                                    </div>
+
+                                    <div className="space-y-1 text-xs">
+                                      <div className="p-1.5 rounded bg-blue-50/60 font-semibold text-slate-800 flex justify-between">
+                                        <span className="truncate">HR Team • Welcome to BNX</span>
+                                        <span className="text-slate-400 text-[10px] shrink-0">10:45 AM</span>
+                                      </div>
+                                      <div className="p-1.5 rounded bg-slate-50 text-slate-600 flex justify-between">
+                                        <span className="truncate">IT Support • Security Policy</span>
+                                        <span className="text-slate-400 text-[10px] shrink-0">Yesterday</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <p className="text-[10px] text-center text-slate-400">
+                                    Next steps: Read messages, compose with rich formatting, and manage personal tags.
+                                  </p>
+                                </div>
+                              )}
+
+                              {/* Business Step 1: Corporate Domain Address */}
+                              {currentStepObj.screenType === 'business_step1' && (
+                                <div className="space-y-4">
+                                  <div className="text-center space-y-1">
+                                    <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Organization Login</h4>
+                                    <span className="inline-block bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded-full font-extrabold uppercase">
+                                      Enterprise Gateway
+                                    </span>
+                                  </div>
+
+                                  <div className="space-y-3 pt-1">
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-700 block mb-1">Corporate Admin Email</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-indigo-600 text-xs font-mono text-slate-800 shadow-xs flex items-center justify-between">
+                                        <span>admin@acme-enterprises.com</span>
+                                        <Globe className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-400 block mb-1">Master Password</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-400">
+                                        ••••••••••••••••
+                                      </div>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-900">
+                                      🏢 <strong>Corporate Domain:</strong> Business accounts support custom domain records and organization-wide admin authentication.
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Business Step 2: Admin MFA Security */}
+                              {currentStepObj.screenType === 'business_step2' && (
+                                <div className="space-y-4 text-center py-2">
+                                  <div className="h-12 w-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto">
+                                    <Shield className="h-6 w-6" />
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <h4 className="text-base font-extrabold text-slate-900">Admin Security Verification</h4>
+                                    <p className="text-xs text-slate-500">Mandatory hardware or Authenticator TOTP token</p>
+                                  </div>
+
+                                  <div className="flex justify-center space-x-2 py-2">
+                                    {['7', '1', '9', '3', '8', '4'].map((digit, i) => (
+                                      <div key={i} className="h-10 w-8 rounded-lg bg-white border-2 border-indigo-500 text-slate-900 font-mono text-sm font-bold flex items-center justify-center shadow-xs">
+                                        {digit}
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 font-semibold flex items-center justify-center gap-1.5">
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                                    <span>Administrative Token Verified (TLS 1.3)</span>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Business Step 3: Domain Onboarding Check */}
+                              {currentStepObj.screenType === 'business_step3' && (
+                                <div className="space-y-3">
+                                  <div className="text-center space-y-1 pb-1">
+                                    <h4 className="text-sm font-extrabold text-slate-900">Domain Onboarding Wizard</h4>
+                                    <p className="text-[11px] text-slate-500">acme-enterprises.com DNS Configuration</p>
+                                  </div>
+
+                                  <div className="space-y-2 text-xs">
+                                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                                      <div>
+                                        <span className="font-bold text-slate-800 block">MX Record (Mail Routing)</span>
+                                        <span className="text-[10px] text-slate-400 font-mono">mx1.bnxmail.com (Pri: 10)</span>
+                                      </div>
+                                      <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Verified</span>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                                      <div>
+                                        <span className="font-bold text-slate-800 block">SPF Protection (TXT)</span>
+                                        <span className="text-[10px] text-slate-400 font-mono">v=spf1 include:_spf.bnxmail.com</span>
+                                      </div>
+                                      <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Verified</span>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                                      <div>
+                                        <span className="font-bold text-slate-800 block">DKIM Cryptographic Key</span>
+                                        <span className="text-[10px] text-slate-400 font-mono">2048-bit RSA Active</span>
+                                      </div>
+                                      <span className="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Enabled</span>
+                                    </div>
+                                  </div>
+
+                                  <p className="text-[10px] text-center text-slate-400 pt-1">
+                                    Automatically checked during first login (`onboarded === false`).
+                                  </p>
+                                </div>
+                              )}
+
+                              {/* Business Step 4: All Inbox & Admin Dashboard */}
+                              {currentStepObj.screenType === 'business_step4' && (
+                                <div className="space-y-3">
+                                  <div className="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-between text-xs">
+                                    <div>
+                                      <span className="font-bold text-indigo-900 block">All Inbox Mode Active</span>
+                                      <span className="text-[10px] text-indigo-600">3 Department Mailboxes Unified</span>
+                                    </div>
+                                    <span className="bg-indigo-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Master Admin</span>
+                                  </div>
+
+                                  <div className="space-y-1.5 text-xs">
+                                    <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
+                                      <span className="font-semibold text-slate-800">📥 sales@acme-enterprises.com</span>
+                                      <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">12 msgs</span>
+                                    </div>
+                                    <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
+                                      <span className="font-semibold text-slate-800">📥 support@acme-enterprises.com</span>
+                                      <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">8 msgs</span>
+                                    </div>
+                                    <div className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
+                                      <span className="font-semibold text-slate-800">📥 admin@acme-enterprises.com</span>
+                                      <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">3 msgs</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
+                                    <span>Sub-Account Quota: <strong>5 / 20 Active</strong></span>
+                                    <span className="text-indigo-600 font-bold hover:underline cursor-pointer">+ Provision User</span>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Account Type Comparison & Quick Reference Matrix */}
+                  <div className="max-w-5xl mx-auto pt-8">
+                    <div className="experience-glass-card rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-xs">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                        <Briefcase className="h-5 w-5 text-[#004AAD]" />
+                        <span>Quick Reference: Child Account vs Business Account</span>
+                      </h3>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-slate-400 font-bold uppercase text-[11px]">
+                              <th className="py-2.5 px-3">Feature & Capability</th>
+                              <th className="py-2.5 px-3 text-[#004AAD]">Child Account</th>
+                              <th className="py-2.5 px-3 text-indigo-700">Business Account</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                              <td className="py-2.5 px-3 font-semibold text-slate-800">Credential Format</td>
+                              <td className="py-2.5 px-3">user@bnxmail.com or username</td>
+                              <td className="py-2.5 px-3">admin@yourcompany.com (Custom Domain)</td>
+                            </tr>
+                            <tr>
+                              <td className="py-2.5 px-3 font-semibold text-slate-800">Landing Location</td>
+                              <td className="py-2.5 px-3">Direct to /inbox (Assigned Mailbox)</td>
+                              <td className="py-2.5 px-3">/inbox (All Inbox Mode) or /business-onboarding</td>
+                            </tr>
+                            <tr>
+                              <td className="py-2.5 px-3 font-semibold text-slate-800">All Inbox Access</td>
+                              <td className="py-2.5 px-3 text-slate-400">Disabled (Personal Scope)</td>
+                              <td className="py-2.5 px-3 text-emerald-600 font-bold">Enabled (Unified Enterprise Scope)</td>
+                            </tr>
+                            <tr>
+                              <td className="py-2.5 px-3 font-semibold text-slate-800">User Management</td>
+                              <td className="py-2.5 px-3 text-slate-400">None (Managed by Parent)</td>
+                              <td className="py-2.5 px-3">Provision & Delete Child Mailboxes</td>
+                            </tr>
+                            <tr>
+                              <td className="py-2.5 px-3 font-semibold text-slate-800">Domain Verification</td>
+                              <td className="py-2.5 px-3 text-slate-400">Pre-configured</td>
+                              <td className="py-2.5 px-3">Manage DNS MX, SPF & DKIM Records</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+          </section>
+
+          {/* Why BETA Single Sign-On (Benefits Grid) */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Enterprise Security Built for Seamless Collaboration
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                Learn why BETA combines authentication across all enterprise and recruitment touchpoints.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
+                <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#004AAD] flex items-center justify-center">
+                  <Zap className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Zero Password Fatigue</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Say goodbye to juggling multiple login portals for careers, assessments, and webmail. One identity unlocks your complete BETA experience.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
+                <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <Shield className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Automated Threat Mitigation</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Continuous session auditing and dynamic token refreshes guard against session hijacking, credential stuffing, and replay attacks.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs space-y-3">
+                <div className="h-10 w-10 rounded-xl bg-cyan-50 text-cyan-800 flex items-center justify-center">
+                  <FileCheck2 className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900">Live Application Tracking</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Applied for an opening? Log in with your application email to see upcoming interview slots, recruiter notes, and assessment scores live.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Frequently Asked Questions */}
+          <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold mb-3">
+                <HelpCircle className="h-3.5 w-3.5 text-[#004AAD]" />
+                <span>Got Questions?</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-2">
+                Clear answers to common questions regarding account authentication and login verification.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs overflow-hidden transition-all duration-200"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between space-x-4 cursor-pointer border-none bg-transparent"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-slate-900">{faq.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-slate-400 shrink-0 transform transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#004AAD]' : ''
+                          }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Final Action CTA Banner */}
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 relative z-10">
+            <div className="rounded-3xl bg-gradient-to-r from-[#004AAD] via-[#003882] to-[#0A3161] p-8 sm:p-12 text-white text-center shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+                Ready to Experience the BETA Ecosystem?
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-blue-100 max-w-xl mx-auto leading-relaxed">
+                Sign in now to access your personalized candidate dashboard, job applications, assessments, and corporate collaboration tools.
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <button
+                  onClick={handleStartSignIn}
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-[#004AAD] hover:bg-blue-50 text-sm font-extrabold transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer border-none"
+                >
+                  <LogIn className="h-4 w-4" />
+                  <span>{user ? 'Open Dashboard' : 'Proceed to Sign In'}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+
+                <Link
+                  to="/careers"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition flex items-center justify-center space-x-2"
+                >
+                  <span>Explore Career Openings</span>
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
-
-      {/* Final Action CTA Banner */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 relative z-10">
-        <div className="rounded-3xl bg-gradient-to-r from-[#004AAD] via-[#003882] to-[#0A3161] p-8 sm:p-12 text-white text-center shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
-            Ready to Experience the BETA Ecosystem?
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-blue-100 max-w-xl mx-auto leading-relaxed">
-            Sign in now to access your personalized candidate dashboard, job applications, assessments, and corporate collaboration tools.
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <button
-              onClick={handleStartSignIn}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-[#004AAD] hover:bg-blue-50 text-sm font-extrabold transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer border-none"
-            >
-              <LogIn className="h-4 w-4" />
-              <span>{user ? 'Open Dashboard' : 'Proceed to Sign In'}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <Link
-              to="/careers"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition flex items-center justify-center space-x-2"
-            >
-              <span>Explore Career Openings</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+        );
 }
