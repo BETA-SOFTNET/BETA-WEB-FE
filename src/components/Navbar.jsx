@@ -978,7 +978,7 @@ export default function Navbar() {
                                               className="flex items-center space-x-2.5 p-2 rounded-xl border border-slate-200 bg-slate-50/40 transition group hover:bg-slate-100 hover:border-slate-300 hover:shadow-sm cursor-pointer text-left block animate-fadeIn"
                                             >
                                               <div className="h-12 w-12 flex-shrink-0 flex items-center justify-center">
-                                                <img src="/bit_tool_logo.png" alt="Bit Tool" className="h-full w-full object-contain" />
+                                                <img src={b2authLogo} alt="Bit Tool" className="h-full w-full object-contain" />
                                               </div>
                                               <div>
                                                 <p className="font-semibold text-slate-800 text-xs text-left">Bit-Tool</p>
@@ -1464,7 +1464,7 @@ export default function Navbar() {
                                 rel="noopener noreferrer"
                                 className="flex items-center space-x-2.5 text-slate-700 text-xs py-1 hover:text-[#004AAD] transition cursor-pointer text-left block"
                               >
-                                <img src="/bit_tool_logo.png" alt="Bit Tool" className="h-4 w-4 object-contain" />
+                                <img src={b2authLogo} alt="Bit Tool" className="h-4 w-4 object-contain" />
                                 <span className="font-semibold">Bit-Tool</span>
                               </a>
 
