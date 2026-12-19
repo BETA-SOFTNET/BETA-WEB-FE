@@ -842,7 +842,7 @@ export default function Navbar() {
                           }}
                           className={`flex items-center space-x-1 focus:outline-none cursor-pointer ${isActive('/products') || isDropdownOpen ? 'active-pill' : ''}`}
                         >
-                          <span>Products</span>
+                          <span>Product</span>
                           <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transform transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
                         </button>
 
@@ -1419,7 +1419,7 @@ export default function Navbar() {
                         }}
                         className="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-[#004AAD] focus:outline-none cursor-pointer"
                       >
-                        <span>Products</span>
+                        <span>Product</span>
                         <ChevronDown className={`h-4 w-4 text-slate-400 transform transition-transform ${isMobileProductsOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {isMobileProductsOpen && (
