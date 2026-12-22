@@ -1364,6 +1364,7 @@ export default function Experience() {
             </div>
           ))}
         </div>
+        </motion.div>
       </section>
 
       {/* Account Creation Guide */}
