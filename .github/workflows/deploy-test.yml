@@ -2,7 +2,7 @@ name: Deploy beta website to 151.185.41.212
 
 on:
   push:
-    branches: [main]
+    branches: [test]
   workflow_dispatch:
 
 jobs:
