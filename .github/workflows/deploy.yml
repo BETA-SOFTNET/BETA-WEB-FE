@@ -1,28 +1,39 @@
-name: Deploy to Server
+name: Deploy beta website to 151.185.41.212
 
 on:
   push:
-    branches:
-      - main   # change to master if needed
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
 
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.0
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          host: 204.168.244.118
-          username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /var/www/BETA-WEB-FE
-            git fetch origin
-            git reset --hard origin/main
-            npm install
-            npm run build
-            rm -rf /var/www/beta-web-new/*
-            cp -r dist/* /var/www/beta-web-new/
-            systemctl restart nginx
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/betasoftnet-png/beta-storage-fe:latest
+            ghcr.io/betasoftnet-png/beta-storage-fe:${{ github.sha }}
+
+      - name: Trigger Coolify redeploy
+        run: |
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_FE_BETA_WEB_TOKEN }}" \
+            "${{ secrets.COOLIFY_FE_BETA_WEB_URL }}/api/v1/deploy?uuid=${{ secrets.COOLIFY_FE_BETA_WEB_UUID }}&force=false"
