@@ -3662,9 +3662,44 @@ export default function Experience() {
           </section>
 
           {/* ========================================================================= */}
+          {/* NEW SECTION: Cliks & Cliks Business */}
+          {/* ========================================================================= */}
+          <section id="cliks-business-hub" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-6 relative z-10 border-t border-slate-200/80 mt-6">
+            <div className="experience-glass-card rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/30 border border-blue-100 shadow-sm text-center max-w-4xl mx-auto space-y-5">
+              <div className="flex items-center justify-center space-x-3">
+                <div className="h-12 w-12 rounded-2xl bg-white border border-slate-200 p-2 shadow-xs flex items-center justify-center">
+                  <img src="/cliks_logo.png" alt="Cliks" className="h-full w-full object-contain" />
+                </div>
+                <div className="h-12 w-12 rounded-2xl bg-white border border-slate-200 p-2 shadow-xs flex items-center justify-center">
+                  <img src="/cliks_business_logo.png" alt="Cliks Business" className="h-full w-full object-contain" />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                  Cliks &amp; Cliks Business
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                  Explore both personal finance with <strong>Cliks</strong> and enterprise accounting &amp; invoicing with <strong>Cliks Business</strong> in one dedicated overview.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  to="/experience/cliks"
+                  className="inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-sm font-bold transition shadow-md shadow-blue-900/15"
+                >
+                  <span>Cliks &amp; Cliks Business Experience</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* ========================================================================= */}
           {/* NEW SECTION: Cliks Personal Login Guide */}
           {/* ========================================================================= */}
-          <section id="cliks-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 border-t border-slate-200/80 mt-6">
+          <section id="cliks-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
             {/* Cliks Introduction Banner */}
             <div className="experience-glass-card rounded-3xl p-8 sm:p-10 mb-12 bg-gradient-to-br from-white via-blue-50/40 to-emerald-50/25 border border-blue-100 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
