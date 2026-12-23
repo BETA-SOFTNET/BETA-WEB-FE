@@ -16,6 +16,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import Assessment from './pages/Assessment';
 import ShareJob from './pages/ShareJob';
 import Experience from './pages/Experience';
+import CliksExperience from './pages/CliksExperience';
 import { AuthProvider } from './context/AuthContext';
 
 import ScrollToTop from './components/ScrollToTop';
@@ -178,6 +179,7 @@ function AppContent() {
           <Route path="/careers" element={<Careers />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/experience" element={<Experience />} />
+          <Route path="/experience/cliks" element={<CliksExperience />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Navigate to="/login" replace />} />
           <Route path="/support" element={<Support />} />
