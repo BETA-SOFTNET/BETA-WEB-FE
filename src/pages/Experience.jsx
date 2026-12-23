@@ -1030,7 +1030,7 @@ export default function Experience() {
         {
           icon: Lock,
           title: 'Encrypted Transport',
-          desc: 'Uses TLS 1.3 encrypted transport from the very first click.'
+          desc: 'Your sign-in details are securely protected from the moment you start.'
         }
       ],
       visualType: 'step1'
