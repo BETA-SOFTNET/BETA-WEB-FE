@@ -259,6 +259,91 @@ export default function Experience() {
   const [bnxAccountType, setBnxAccountType] = useState('child'); // 'child' | 'business' | 'personal'
   const [bnxStep, setBnxStep] = useState(1);
 
+  // Cliks Personal Login Guide State
+  const [cliksStep, setCliksStep] = useState(1);
+  const [cliksAdditionalTab, setCliksAdditionalTab] = useState('email'); // 'email' | 'mobile'
+  const [showCliksPassword, setShowCliksPassword] = useState(false);
+  const [showCliksConfirmPassword, setShowCliksConfirmPassword] = useState(false);
+
+  const cliksPersonalSteps = [
+    {
+      id: 1,
+      number: '01',
+      title: 'Start Personal Account Registration',
+      shortTitle: 'Choose Account Type',
+      subtitle: 'Open Cliks and select "For myself" on the B2Auth registration screen',
+      description:
+        'When you launch Cliks (https://cliks.beta-softnet.com/), it connects to B2Auth (b2auth.com). On the "Choose your account type" screen, select "For myself" to create a personal account—or click "Already have an account? Sign in" if you already have one.',
+      details: [
+        { label: 'Account Option', value: 'For myself', hint: 'Create a personal account to manage your secure emails' },
+        { label: 'Existing Users', value: 'Already have an account? Sign in', hint: 'Direct sign-in link at the bottom' }
+      ],
+      keyNotes: [
+        'Choose "For myself" for individual personal access to Cliks.',
+        'Other available options on this screen are "For my child" and "For business".'
+      ],
+      nextSteps: 'Proceed to enter your personal profile information.',
+      screenType: 'cliks_step1'
+    },
+    {
+      id: 2,
+      number: '02',
+      title: 'Profile Information',
+      shortTitle: 'Create Your Profile',
+      subtitle: 'Enter your First name, Last name, and Date of Birth (STEP 1 OF 4)',
+      description:
+        'On the "Create your profile" screen ("Tell us a bit about yourself."), fill in your First name, Last name, and Date of Birth, then click Next to continue.',
+      details: [
+        { label: 'First name & Last name', value: 'e.g., John / Himbler', hint: 'Your legal or preferred name' },
+        { label: 'Date of Birth', value: '01 / 01 / 2000', hint: 'Selected via date picker' }
+      ],
+      keyNotes: [
+        'All three fields—First name, Last name, and Date of Birth—are shown on STEP 1 OF 4.',
+        'Use the Back button anytime if you want to return to account type selection.'
+      ],
+      nextSteps: 'Choose your @bnxmail.com email address and verify your mobile number.',
+      screenType: 'cliks_step2'
+    },
+    {
+      id: 3,
+      number: '03',
+      title: 'Additional Information',
+      shortTitle: 'Email & Mobile',
+      subtitle: 'Choose your @bnxmail.com email address (STEP 2 OF 4) and verify mobile number (STEP 3 OF 4)',
+      description:
+        'First, on "Choose your email address" (STEP 2 OF 4), pick one of the suggested @bnxmail.com handles or enter your own handle and click Next. Then, on "Verify your mobile number" (STEP 3 OF 4), enter your Mobile Number and click Send OTP to receive a 6-digit verification code.',
+      details: [
+        { label: 'Email Handle (Step 2)', value: 'himblerjohn002@bnxmail.com', hint: 'Suggested handle or Choose your handle' },
+        { label: 'Mobile Number (Step 3)', value: '+91 (Mobile Number) → Send OTP', hint: 'Sends a 6-digit verification code' }
+      ],
+      keyNotes: [
+        'Suggested email addresses are generated from your name and birth year, or you can type a custom handle.',
+        'On the mobile verification screen, select your country code, enter your Mobile Number, and click Send OTP.'
+      ],
+      nextSteps: 'Set a strong password on the final step to finish creating your account.',
+      screenType: 'cliks_step3'
+    },
+    {
+      id: 4,
+      number: '04',
+      title: 'Create Password',
+      shortTitle: 'Create Password',
+      subtitle: 'Set and confirm a strong password for your new account (STEP 4 OF 4)',
+      description:
+        'On the "Create password" screen (STEP 4 OF 4), your new email address is displayed at the top. Enter your Password, re-enter it in Confirm Password (using the eye icons to check if needed), meet all four password requirements, and click Create Account.',
+      details: [
+        { label: 'New Account Email', value: 'himblerjohn002@bnxmail.com', hint: 'Displayed below the heading' },
+        { label: 'Password Rules', value: '8+ chars, 1 uppercase, 1 number, 1 special char', hint: 'Required before Create Account' }
+      ],
+      keyNotes: [
+        'Minimum 8 characters, at least one uppercase letter, one number, and one special character.',
+        'Click "Create Account" to complete registration, or "Back" to review previous steps.'
+      ],
+      nextSteps: 'Your Cliks personal account is created and ready to sign in.',
+      screenType: 'cliks_step4'
+    }
+  ];
+
   const bnxPersonalSteps = [
     {
       id: 1,
@@ -3574,6 +3659,544 @@ export default function Experience() {
               );
             })()}
 
+          </section>
+
+          {/* ========================================================================= */}
+          {/* NEW SECTION: Cliks Personal Login Guide */}
+          {/* ========================================================================= */}
+          <section id="cliks-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 border-t border-slate-200/80 mt-6">
+            {/* Cliks Introduction Banner */}
+            <div className="experience-glass-card rounded-3xl p-8 sm:p-10 mb-12 bg-gradient-to-br from-white via-blue-50/40 to-emerald-50/25 border border-blue-100 shadow-sm relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="lg:col-span-8 space-y-4 text-left">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-100 text-[#004AAD] text-xs font-extrabold uppercase tracking-wider">
+                      <Sparkles className="h-3.5 w-3.5 text-[#004AAD]" />
+                      <span>Cliks Personal Login Guide</span>
+                    </span>
+                    <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                      <Shield className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>Powered by B2Auth</span>
+                    </span>
+                  </div>
+
+                  <div className="flex items-center space-x-4 pt-1">
+                    <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex items-center justify-center shrink-0">
+                      <img src="/cliks_logo.png" alt="Cliks" className="h-full w-full object-contain" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                        Cliks <span className="text-[#004AAD]">Personal Login Guide</span>
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+                        Personal Account Registration &amp; Authentication Walkthrough
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-3xl">
+                    Cliks uses B2Auth for personal account registration and sign-in. Follow this 4-step walkthrough to register a personal Cliks account—from choosing <strong>For myself</strong> and entering your profile details to verifying your mobile number and creating a strong password.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href="#interactive-cliks-guide"
+                      className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-sm"
+                    >
+                      <User className="h-4 w-4" />
+                      <span>Explore Cliks Guide</span>
+                      <ChevronDown className="h-4 w-4" />
+                    </a>
+
+                    <a
+                      href="https://cliks.beta-softnet.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-xs"
+                    >
+                      <span>Launch Cliks Web App</span>
+                      <ExternalLink className="h-4 w-4 text-slate-400" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Quick Switcher Card */}
+                <div className="lg:col-span-4 bg-white/90 border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2">
+                    Available Product Guides
+                  </h3>
+
+                  <div className="space-y-3">
+                    <a
+                      href="#bnx-mail-guide"
+                      className="p-3 rounded-xl border bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60 transition flex items-start space-x-3"
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-blue-100 text-[#004AAD] flex items-center justify-center shrink-0 mt-0.5">
+                        <Mail className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">BNX Mail Login Guide</p>
+                        <p className="text-[11px] text-slate-500">Child, Business &amp; Personal workflows</p>
+                      </div>
+                    </a>
+
+                    <a
+                      href="#interactive-cliks-guide"
+                      onClick={() => setCliksStep(1)}
+                      className="p-3 rounded-xl border bg-blue-50/80 border-blue-200 shadow-xs transition flex items-start space-x-3"
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-[#004AAD] text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <User className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Cliks Personal Login Guide</p>
+                        <p className="text-[11px] text-slate-500">4-step B2Auth personal registration</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Cliks Guide Header */}
+            <div id="interactive-cliks-guide" className="text-center max-w-3xl mx-auto mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Cliks Personal Account Registration
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600">
+                Follow each step below based on the live B2Auth registration screens for Cliks.
+              </p>
+            </div>
+
+            {(() => {
+              const currentCliksObj = cliksPersonalSteps.find((s) => s.id === cliksStep) || cliksPersonalSteps[0];
+              const cliksProgress = (cliksStep / cliksPersonalSteps.length) * 100;
+
+              return (
+                <div className="space-y-6">
+                  {/* Step Navigation Pill Badges */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 max-w-5xl mx-auto">
+                    {cliksPersonalSteps.map((s) => {
+                      const isCurrent = cliksStep === s.id;
+                      const isPast = cliksStep > s.id;
+                      return (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setCliksStep(s.id)}
+                          className={`p-3 sm:p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer border flex flex-col justify-between ${
+                            isCurrent
+                              ? 'bg-white border-[#004AAD] shadow-md scale-[1.02]'
+                              : isPast
+                                ? 'bg-slate-50/90 border-slate-200 text-slate-700 hover:bg-white'
+                                : 'bg-white/60 border-slate-200 text-slate-400 hover:bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-2">
+                            <span
+                              className={`text-[11px] font-black px-2 py-0.5 rounded-full ${
+                                isCurrent
+                                  ? 'bg-[#004AAD] text-white'
+                                  : isPast
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-slate-100 text-slate-400'
+                              }`}
+                            >
+                              Step {s.number}
+                            </span>
+                            {isPast && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                          </div>
+                          <p className={`text-xs sm:text-sm font-bold truncate ${isCurrent ? 'text-[#004AAD]' : 'text-slate-800'}`}>
+                            {s.shortTitle}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Progress Line */}
+                  <div className="max-w-5xl mx-auto">
+                    <div className="flex items-center justify-between text-xs text-slate-400 font-bold mb-1.5 px-1">
+                      <span>Cliks Personal Account Workflow</span>
+                      <span>Step {cliksStep} of 4 ({Math.round(cliksProgress)}% Completed)</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
+                      <motion.div
+                        className="h-full bg-gradient-to-r from-[#004AAD] to-blue-400"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${cliksProgress}%` }}
+                        transition={{ duration: 0.35, ease: 'easeInOut' }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Main Interactive Step Card */}
+                  <div className="experience-glass-card rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 max-w-5xl mx-auto">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`cliks-${cliksStep}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.3 }}
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                      >
+                        {/* Left Column: Instructions */}
+                        <div className="lg:col-span-7 space-y-6 text-left">
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#004AAD] border border-blue-200">
+                              Cliks Personal Login Guide
+                            </span>
+                            <span className="text-xs text-slate-400 font-semibold">
+                              Step {currentCliksObj.number} of 04
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                              {currentCliksObj.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+                              {currentCliksObj.subtitle}
+                            </p>
+                          </div>
+
+                          <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
+                            {currentCliksObj.description}
+                          </p>
+
+                          {/* Fields & Requirements Box */}
+                          <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                              <span>Screen Fields &amp; Details</span>
+                              <KeyRound className="h-3.5 w-3.5 text-[#004AAD]" />
+                            </p>
+
+                            <div className="space-y-2">
+                              {currentCliksObj.details.map((item, idx) => (
+                                <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs gap-2">
+                                  <div>
+                                    <span className="font-bold text-slate-800 block sm:inline mr-2">{item.label}:</span>
+                                    <code className="bg-blue-50 text-[#004AAD] px-2 py-0.5 rounded font-mono font-semibold">
+                                      {item.value}
+                                    </code>
+                                  </div>
+                                  <span className="text-[11px] text-slate-400 font-medium">{item.hint}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Key Notes */}
+                          <div className="space-y-2 pt-1">
+                            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                              Key Notes
+                            </p>
+                            {currentCliksObj.keyNotes.map((note, idx) => (
+                              <div key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700">
+                                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{note}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Next Steps */}
+                          <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 flex items-center space-x-2.5 text-xs text-blue-900 font-medium">
+                            <ArrowRight className="h-4 w-4 text-[#004AAD] shrink-0" />
+                            <span><strong>Next step:</strong> {currentCliksObj.nextSteps}</span>
+                          </div>
+
+                          {/* Previous / Next Navigation Buttons */}
+                          <div className="pt-2 flex flex-wrap items-center gap-3">
+                            {cliksStep < 4 ? (
+                              <button
+                                type="button"
+                                onClick={() => setCliksStep((prev) => Math.min(prev + 1, 4))}
+                                className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer border-none shadow-sm"
+                              >
+                                <span>Next: Step {cliksStep + 1}</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            ) : (
+                              <a
+                                href="https://cliks.beta-softnet.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center space-x-2 cursor-pointer shadow-sm"
+                              >
+                                <LogIn className="h-3.5 w-3.5" />
+                                <span>Open Cliks Web App</span>
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+
+                            {cliksStep > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => setCliksStep((prev) => Math.max(prev - 1, 1))}
+                                className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer border-none"
+                              >
+                                Previous Step
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Right Column: Visual Representation Matching Actual Cliks/B2Auth Screens */}
+                        <div className="lg:col-span-5">
+                          <div className="rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden text-slate-800 text-left">
+                            {/* Browser Chrome Header */}
+                            <div className="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                              <div className="flex items-center space-x-1.5">
+                                <div className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                                <div className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                                <div className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                              </div>
+                              <div className="bg-white px-3 py-1 rounded-md text-[10px] font-mono text-slate-500 border border-slate-200/80 truncate max-w-[200px]">
+                                b2auth.com/?client_id=cliks-app
+                              </div>
+                              <Lock className="h-3 w-3 text-emerald-600" />
+                            </div>
+
+                            <div className="p-6 bg-slate-50/50">
+                              {/* Cliks Step 1: Choose your account type */}
+                              {currentCliksObj.screenType === 'cliks_step1' && (
+                                <div className="space-y-3.5">
+                                  <div className="text-center space-y-1">
+                                    <img src="/logo.png" alt="B2Auth" className="h-9 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Choose your account type</h4>
+                                  </div>
+
+                                  <div className="space-y-2">
+                                    <div className="p-2.5 rounded-xl bg-white border-2 border-[#4F46E5] flex items-center gap-3 shadow-xs">
+                                      <div className="h-8 w-8 rounded-lg bg-[#6D28D9] text-white flex items-center justify-center shrink-0">
+                                        <User className="h-4 w-4" />
+                                      </div>
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-bold text-slate-900">For myself</p>
+                                        <p className="text-[10px] text-slate-500 truncate">Create a personal account to manage your secure emails.</p>
+                                      </div>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3 opacity-75">
+                                      <div className="h-8 w-8 rounded-lg bg-pink-500 text-white flex items-center justify-center shrink-0">
+                                        <User className="h-4 w-4" />
+                                      </div>
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-bold text-slate-900">For my child</p>
+                                        <p className="text-[10px] text-slate-500 truncate">Manage your child&apos;s digital identity with parental controls.</p>
+                                      </div>
+                                    </div>
+
+                                    <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3 opacity-75">
+                                      <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+                                        <Briefcase className="h-4 w-4" />
+                                      </div>
+                                      <div className="min-w-0">
+                                        <p className="text-xs font-bold text-slate-900">For business</p>
+                                        <p className="text-[10px] text-slate-500 truncate">Powerful tools to manage your team and business communications.</p>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <p className="text-[11px] text-center font-bold text-[#4F46E5] pt-1">
+                                    Already have an account? Sign in
+                                  </p>
+                                </div>
+                              )}
+
+                              {/* Cliks Step 2: Create your profile (STEP 1 OF 4) */}
+                              {currentCliksObj.screenType === 'cliks_step2' && (
+                                <div className="space-y-3.5">
+                                  <div className="text-center space-y-1">
+                                    <img src="/logo.png" alt="B2Auth" className="h-9 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Create your profile</h4>
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#4F46E5]">STEP 1 OF 4</p>
+                                    <p className="text-[11px] text-slate-500">Tell us a bit about yourself.</p>
+                                  </div>
+
+                                  <div className="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                      <label className="text-[11px] font-bold text-[#4F46E5] block mb-1">First name</label>
+                                      <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800">
+                                        John
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <label className="text-[11px] font-bold text-[#4F46E5] block mb-1">Last name</label>
+                                      <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800">
+                                        Himbler
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <label className="text-[11px] font-bold text-[#4F46E5] block mb-1">Date of Birth</label>
+                                    <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 font-mono">
+                                      01 / 01 / 2000
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center justify-between pt-2">
+                                    <span className="text-xs font-bold text-[#4F46E5]">Back</span>
+                                    <span className="px-5 py-2 rounded-xl bg-[#4F46E5] text-white text-xs font-bold">Next</span>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Cliks Step 3: Additional Information (STEP 2 OF 4 & STEP 3 OF 4) */}
+                              {currentCliksObj.screenType === 'cliks_step3' && (
+                                <div className="space-y-3.5">
+                                  <div className="flex justify-center">
+                                    <div className="inline-flex rounded-lg bg-slate-200/70 p-0.5 text-[10px] font-bold">
+                                      <button
+                                        type="button"
+                                        onClick={() => setCliksAdditionalTab('email')}
+                                        className={`px-2.5 py-1 rounded-md cursor-pointer border-none ${
+                                          cliksAdditionalTab === 'email' ? 'bg-white text-[#004AAD] shadow-xs' : 'bg-transparent text-slate-600'
+                                        }`}
+                                      >
+                                        Step 2: Email Address
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setCliksAdditionalTab('mobile')}
+                                        className={`px-2.5 py-1 rounded-md cursor-pointer border-none ${
+                                          cliksAdditionalTab === 'mobile' ? 'bg-white text-[#004AAD] shadow-xs' : 'bg-transparent text-slate-600'
+                                        }`}
+                                      >
+                                        Step 3: Mobile OTP
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  {cliksAdditionalTab === 'email' ? (
+                                    <div className="space-y-3">
+                                      <div className="text-center space-y-0.5">
+                                        <img src="/logo.png" alt="B2Auth" className="h-8 w-auto mx-auto object-contain" />
+                                        <h4 className="text-sm font-extrabold text-slate-900">Choose your email address</h4>
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#4F46E5]">STEP 2 OF 4</p>
+                                      </div>
+
+                                      <div className="space-y-1.5">
+                                        <p className="text-[11px] font-semibold text-slate-600">Suggested email addresses:</p>
+                                        {['johnjohh002@bnxmail.com', 'johnhjoh002@bnxmail.com', 'himblerjohn002@bnxmail.com'].map((addr, i) => (
+                                          <div
+                                            key={i}
+                                            className={`px-3 py-1.5 rounded-full border text-[11px] font-medium flex items-center gap-2 ${
+                                              i === 2 ? 'bg-blue-50 border-[#4F46E5] text-slate-900' : 'bg-white border-slate-200 text-slate-700'
+                                            }`}
+                                          >
+                                            <Mail className="h-3 w-3 text-slate-400 shrink-0" />
+                                            <span className="truncate">{addr}</span>
+                                          </div>
+                                        ))}
+                                      </div>
+
+                                      <div>
+                                        <p className="text-[11px] text-center font-semibold text-slate-600 mb-1">Or create your own:</p>
+                                        <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs text-slate-400">
+                                          <span>Choose your handle</span>
+                                          <span className="font-semibold text-slate-600">@bnxmail.com</span>
+                                        </div>
+                                      </div>
+
+                                      <div className="flex items-center justify-between pt-1">
+                                        <span className="text-xs font-bold text-[#4F46E5]">Back</span>
+                                        <span className="px-5 py-1.5 rounded-xl bg-[#4F46E5] text-white text-xs font-bold">Next</span>
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <div className="space-y-3.5 text-center">
+                                      <div className="space-y-1">
+                                        <img src="/logo.png" alt="B2Auth" className="h-8 w-auto mx-auto object-contain" />
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#4F46E5]">STEP 3 OF 4</p>
+                                        <h4 className="text-sm font-extrabold text-slate-900">Verify your mobile number</h4>
+                                        <p className="text-[11px] text-slate-500">
+                                          We will send a 6-digit verification code to your registered mobile number.
+                                        </p>
+                                      </div>
+
+                                      <div className="text-left">
+                                        <label className="text-[11px] font-bold text-slate-700 block mb-1">Mobile Number</label>
+                                        <div className="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 flex items-center gap-2">
+                                          <span>🇮🇳</span>
+                                          <span className="font-mono">+91</span>
+                                        </div>
+                                      </div>
+
+                                      <button type="button" className="w-full py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-default">
+                                        Send OTP
+                                      </button>
+
+                                      <p className="text-xs font-semibold text-slate-500">&lt; Back</p>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+
+                              {/* Cliks Step 4: Create password (STEP 4 OF 4) */}
+                              {currentCliksObj.screenType === 'cliks_step4' && (
+                                <div className="space-y-3.5">
+                                  <div className="text-center space-y-1">
+                                    <img src="/logo.png" alt="B2Auth" className="h-9 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Create password</h4>
+                                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#4F46E5]">STEP 4 OF 4</p>
+                                    <p className="text-[11px] text-slate-500">Create a strong password for your new email address:</p>
+                                    <p className="text-xs font-bold text-[#4F46E5]">himblerjohn002@bnxmail.com</p>
+                                  </div>
+
+                                  <div className="space-y-2.5">
+                                    <div className="px-3 py-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+                                      <span className={showCliksPassword ? 'font-mono text-slate-800' : 'text-slate-400'}>
+                                        {showCliksPassword ? 'StrongPass@2026' : 'Password'}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setShowCliksPassword((p) => !p)}
+                                        aria-label={showCliksPassword ? 'Hide password' : 'Show password'}
+                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0"
+                                      >
+                                        {showCliksPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                      </button>
+                                    </div>
+
+                                    <div className="px-3 py-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+                                      <span className={showCliksConfirmPassword ? 'font-mono text-slate-800' : 'text-slate-400'}>
+                                        {showCliksConfirmPassword ? 'StrongPass@2026' : 'Confirm Password'}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setShowCliksConfirmPassword((p) => !p)}
+                                        aria-label={showCliksConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0"
+                                      >
+                                        {showCliksConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                      </button>
+                                    </div>
+
+                                    <p className="text-[10px] font-semibold text-rose-600 leading-snug">
+                                      Must include: 8+ characters, one uppercase, one number, one special character
+                                    </p>
+                                  </div>
+
+                                  <div className="flex items-center justify-between pt-1">
+                                    <span className="text-xs font-bold text-[#4F46E5]">Back</span>
+                                    <span className="px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-xs font-bold">Create Account</span>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              );
+            })()}
           </section>
 
           {/* Why BETA Single Sign-On (Benefits Grid) */}
