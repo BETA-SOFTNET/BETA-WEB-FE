@@ -256,8 +256,83 @@ export default function Experience() {
   };
 
   // BNX Mail Login Guide State
-  const [bnxAccountType, setBnxAccountType] = useState('child'); // 'child' | 'business'
+  const [bnxAccountType, setBnxAccountType] = useState('child'); // 'child' | 'business' | 'personal'
   const [bnxStep, setBnxStep] = useState(1);
+
+  const bnxPersonalSteps = [
+    {
+      id: 1,
+      number: '01',
+      title: 'Open BNX Mail Login & Enter Your Email',
+      shortTitle: 'Login & Email',
+      subtitle: 'Go to the BNX Mail sign-in page and enter your personal @bnxmail.com address',
+      description: 'Visit https://www.bnxmail.com/login to open the Welcome Back sign-in screen. Enter your personal @bnxmail.com email address—or simply type your username, and BNX Mail will automatically add @bnxmail.com for you.',
+      credentials: [
+        { label: 'Personal Email', value: 'priya.sharma@bnxmail.com', hint: 'Or enter username without @bnxmail.com' },
+        { label: 'New Users', value: 'Create one for free (/register)', hint: 'Create your @bnxmail.com mailbox' }
+      ],
+      keyNotes: [
+        'If you type only your username (e.g., priya.sharma), BNX Mail automatically formats it as priya.sharma@bnxmail.com.',
+        'New to BNX Mail? Click "Create one for free" below the Sign In button to register and choose your @bnxmail.com address.'
+      ],
+      nextSteps: 'Enter your personal account password to continue.',
+      screenType: 'personal_step1'
+    },
+    {
+      id: 2,
+      number: '02',
+      title: 'Enter Your Password & Sign In',
+      shortTitle: 'Password & Sign In',
+      subtitle: 'Enter your password, optionally stay signed in, or recover a forgotten password',
+      description: 'Type your personal account password—you can click the eye icon to check what you typed. Optionally check "Stay signed in" on a trusted personal device, then click "Sign In →".',
+      credentials: [
+        { label: 'Password', value: '••••••••••••', hint: 'Use eye icon to show or hide password' },
+        { label: 'Password Recovery', value: 'Forgot password? (/forgot-password)', hint: 'Reset via recovery email or mobile OTP' }
+      ],
+      keyNotes: [
+        'Use "Forgot password?" if you cannot remember your password—you can verify via your recovery email or phone OTP.',
+        'If two-factor authentication is not enabled on your personal account, clicking "Sign In →" takes you directly to your inbox.'
+      ],
+      nextSteps: 'Complete 2FA if enabled on your account, or go straight to your inbox.',
+      screenType: 'personal_step2'
+    },
+    {
+      id: 3,
+      number: '03',
+      title: 'Two-Factor Verification (If Enabled)',
+      shortTitle: '2FA (If Enabled)',
+      subtitle: 'Verify with your Authenticator App, backup code, or recovery email code',
+      description: 'If you have two-factor authentication (2FA) turned on for your personal account, enter the 6-digit code from your Authenticator App. If you do not have your device handy, switch to an 8-character backup code or send a 6-digit code to your recovery email.',
+      credentials: [
+        { label: 'Authenticator Code', value: '6-digit code', hint: 'From your Authenticator App' },
+        { label: 'Alternate Options', value: 'XXXX-XXXX or Email OTP', hint: '8-char backup code or email recovery code' }
+      ],
+      keyNotes: [
+        'Only shown when 2FA is enabled in your personal account security settings.',
+        'You can choose "Use a backup recovery code" or "Send code to email" if you cannot access your Authenticator App.'
+      ],
+      nextSteps: 'Once verified, BNX Mail signs you in and opens your personal inbox.',
+      screenType: 'personal_step3'
+    },
+    {
+      id: 4,
+      number: '04',
+      title: 'Access Your Personal BNX Mail Inbox',
+      shortTitle: 'Personal Inbox',
+      subtitle: 'Direct redirection to /inbox with personal categories and folders',
+      description: 'After signing in, personal accounts skip business domain setup and land directly at https://www.bnxmail.com/inbox. Your personal mailbox is organized into smart tabs so you can read, compose, star, and manage emails effortlessly.',
+      credentials: [
+        { label: 'Inbox URL', value: 'https://www.bnxmail.com/inbox', hint: 'Direct personal mailbox landing' },
+        { label: 'Inbox Tabs', value: 'All • Important • Promotions • Social • Updates • Job', hint: 'Personal mailbox view' }
+      ],
+      keyNotes: [
+        'Personal accounts open directly to your private inbox (All Inbox is reserved for Business accounts).',
+        'Access Sent, Drafts, Starred, and personal Settings anytime from your mailbox sidebar.'
+      ],
+      nextSteps: 'Read incoming emails, compose new messages, or customize your personal mailbox in Settings.',
+      screenType: 'personal_step4'
+    }
+  ];
 
   const bnxChildSteps = [
     {
@@ -2749,6 +2824,22 @@ export default function Experience() {
                         <p className="text-[11px] text-slate-500">For company owners, IT admins & domain leads</p>
                       </div>
                     </div>
+
+                    <div
+                      onClick={() => { setBnxAccountType('personal'); setBnxStep(1); }}
+                      className={`p-3 rounded-xl border transition cursor-pointer flex items-start space-x-3 ${bnxAccountType === 'personal'
+                          ? 'bg-sky-50/80 border-sky-200 shadow-xs'
+                          : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-100/60'
+                        }`}
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-sky-100 text-[#0052CC] flex items-center justify-center shrink-0 mt-0.5">
+                        <Mail className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">Personal Login Guide</p>
+                        <p className="text-[11px] text-slate-500">For individual @bnxmail.com personal mailboxes</p>
+                      </div>
+                    </div>
                   </div>
 
                   <p className="text-[10px] text-slate-400 text-center font-medium">
@@ -2767,7 +2858,7 @@ export default function Experience() {
                 Select your account classification to inspect required credentials, visual screens, and post-login redirection.
               </p>
 
-              <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mt-6 shadow-inner">
+              <div className="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 mt-6 shadow-inner">
                 <button
                   onClick={() => { setBnxAccountType('child'); setBnxStep(1); }}
                   className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${bnxAccountType === 'child'
@@ -2789,12 +2880,28 @@ export default function Experience() {
                   <Building className="h-4 w-4" />
                   <span>B. Business Account Login</span>
                 </button>
+
+                <button
+                  onClick={() => { setBnxAccountType('personal'); setBnxStep(1); }}
+                  className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 cursor-pointer border-none ${bnxAccountType === 'personal'
+                      ? 'bg-white text-[#0052CC] shadow-sm'
+                      : 'bg-transparent text-slate-600 hover:text-slate-900'
+                    }`}
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>C. Personal Login Guide</span>
+                </button>
               </div>
             </div>
 
             {/* Dynamic Step Progress Indicator Bar */}
             {(() => {
-              const currentDataset = bnxAccountType === 'child' ? bnxChildSteps : bnxBusinessSteps;
+              const currentDataset =
+                bnxAccountType === 'child'
+                  ? bnxChildSteps
+                  : bnxAccountType === 'business'
+                    ? bnxBusinessSteps
+                    : bnxPersonalSteps;
               const currentStepObj = currentDataset.find(s => s.id === bnxStep) || currentDataset[0];
               const progressPercent = (bnxStep / currentDataset.length) * 100;
 
@@ -2840,7 +2947,13 @@ export default function Experience() {
                   {/* Progress Line */}
                   <div className="max-w-5xl mx-auto">
                     <div className="flex items-center justify-between text-xs text-slate-400 font-bold mb-1.5 px-1">
-                      <span>{bnxAccountType === 'child' ? 'Child Account Workflow' : 'Business Account Workflow'}</span>
+                      <span>
+                        {bnxAccountType === 'child'
+                          ? 'Child Account Workflow'
+                          : bnxAccountType === 'business'
+                            ? 'Business Account Workflow'
+                            : 'Personal Account Workflow'}
+                      </span>
                       <span>Step {bnxStep} of 4 ({Math.round(progressPercent)}% Completed)</span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
@@ -2868,7 +2981,11 @@ export default function Experience() {
                         <div className="lg:col-span-7 space-y-6 text-left">
                           <div className="flex items-center space-x-2">
                             <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#004AAD] border border-blue-200">
-                              {bnxAccountType === 'child' ? 'Child Account Login' : 'Business Account Login'}
+                              {bnxAccountType === 'child'
+                                ? 'Child Account Login'
+                                : bnxAccountType === 'business'
+                                  ? 'Business Account Login'
+                                  : 'Personal Login Guide'}
                             </span>
                             <span className="text-xs text-slate-400 font-semibold">
                               Step {currentStepObj.number} of 04
@@ -2979,6 +3096,8 @@ export default function Experience() {
                                 {bnxAccountType === 'business' && bnxStep < 3 && 'https://www.bnxmail.com/login'}
                                 {bnxAccountType === 'business' && bnxStep === 3 && 'https://www.bnxmail.com/signup/business-onboarding'}
                                 {bnxAccountType === 'business' && bnxStep === 4 && 'https://www.bnxmail.com/inbox?mode=all'}
+                                {bnxAccountType === 'personal' && bnxStep < 4 && 'https://www.bnxmail.com/login'}
+                                {bnxAccountType === 'personal' && bnxStep === 4 && 'https://www.bnxmail.com/inbox'}
                               </div>
                               <Lock className="h-3 w-3 text-emerald-600" />
                             </div>
@@ -3253,6 +3372,143 @@ export default function Experience() {
                                   </div>
                                 </div>
                               )}
+
+                              {/* Personal Step 1: BNX Mail Login & Email */}
+                              {currentStepObj.screenType === 'personal_step1' && (
+                                <div className="space-y-4">
+                                  <div className="text-center space-y-1">
+                                    <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Welcome Back</h4>
+                                    <p className="text-xs text-slate-500">Securely access your BNX Mail account.</p>
+                                  </div>
+
+                                  <div className="space-y-3 pt-1">
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-700 block mb-1">Email Address</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 shadow-xs flex items-center justify-between">
+                                        <span>priya.sharma@bnxmail.com</span>
+                                        <span className="text-[10px] bg-blue-100 text-[#004AAD] px-1.5 py-0.5 rounded font-sans font-bold">@bnxmail.com</span>
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-400 block mb-1">Password</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono text-slate-400">
+                                        ••••••••••••
+                                      </div>
+                                    </div>
+
+                                    <div className="pt-1 border-t border-slate-200 text-center text-[11px] text-slate-500">
+                                      Don&apos;t have an account?{' '}
+                                      <span className="text-[#004AAD] font-bold">Create one for free</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Personal Step 2: Password & Stay Signed In */}
+                              {currentStepObj.screenType === 'personal_step2' && (
+                                <div className="space-y-4">
+                                  <div className="text-center space-y-1">
+                                    <img src="/bnx_mail_logo.png" alt="BNX" className="h-12 w-auto mx-auto object-contain" />
+                                    <h4 className="text-base font-extrabold text-slate-900">Welcome Back</h4>
+                                    <p className="text-xs text-slate-500">priya.sharma@bnxmail.com</p>
+                                  </div>
+
+                                  <div className="space-y-3 pt-1">
+                                    <div>
+                                      <label className="text-xs font-bold text-slate-700 block mb-1">Password</label>
+                                      <div className="px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#004AAD] text-xs font-mono text-slate-800 flex items-center justify-between shadow-xs">
+                                        <span>••••••••••••</span>
+                                        <Eye className="h-4 w-4 text-slate-400" />
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between text-xs">
+                                      <label className="flex items-center space-x-2 text-slate-700 cursor-pointer">
+                                        <input type="checkbox" defaultChecked className="rounded text-[#004AAD] focus:ring-blue-500 h-3.5 w-3.5" />
+                                        <span>Stay signed in</span>
+                                      </label>
+                                      <span className="text-[#004AAD] font-bold">Forgot password?</span>
+                                    </div>
+
+                                    <button type="button" className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-bold shadow-md cursor-default">
+                                      Sign In →
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Personal Step 3: Optional 2FA Verification */}
+                              {currentStepObj.screenType === 'personal_step3' && (
+                                <div className="space-y-4 text-center py-2">
+                                  <div className="h-12 w-12 rounded-2xl bg-blue-100 text-[#004AAD] flex items-center justify-center mx-auto">
+                                    <Shield className="h-6 w-6" />
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <h4 className="text-base font-extrabold text-slate-900">Two-Factor Authentication</h4>
+                                    <p className="text-xs text-slate-500">Enter the 6-digit code from your Authenticator app</p>
+                                  </div>
+
+                                  <div className="flex justify-center space-x-2 py-2">
+                                    {['4', '1', '7', '2', '8', '9'].map((digit, i) => (
+                                      <div key={i} className="h-10 w-8 rounded-lg bg-white border-2 border-blue-400 text-slate-900 font-mono text-sm font-bold flex items-center justify-center shadow-xs">
+                                        {digit}
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  <div className="text-[11px] text-slate-500 space-y-1 pt-1 border-t border-slate-200">
+                                    <p className="text-[#004AAD] font-bold">Use a backup recovery code</p>
+                                    <p className="text-slate-400">Or send a 6-digit code to your recovery email</p>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Personal Step 4: Personal Inbox */}
+                              {currentStepObj.screenType === 'personal_step4' && (
+                                <div className="space-y-3">
+                                  <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+                                    <div className="flex items-center space-x-2">
+                                      <div className="h-7 w-7 rounded-lg bg-[#004AAD] text-white flex items-center justify-center font-bold text-xs">
+                                        PS
+                                      </div>
+                                      <div>
+                                        <p className="font-bold text-slate-800 leading-tight">priya.sharma@bnxmail.com</p>
+                                        <span className="text-[10px] text-emerald-600 font-bold">Personal Account</span>
+                                      </div>
+                                    </div>
+                                    <span className="bg-blue-50 text-[#004AAD] text-[10px] px-2 py-0.5 rounded-full font-bold">/inbox</span>
+                                  </div>
+
+                                  <div className="bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+                                    <div className="flex flex-wrap gap-1.5 border-b border-slate-100 pb-2 text-[10px] font-bold">
+                                      <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#004AAD]">All</span>
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-500">Important</span>
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-500">Promotions</span>
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-500">Social</span>
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-500">Updates</span>
+                                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-500">Job</span>
+                                    </div>
+
+                                    <div className="space-y-1 text-xs">
+                                      <div className="p-1.5 rounded bg-blue-50/60 font-semibold text-slate-800 flex justify-between">
+                                        <span className="truncate">BNX Mail • Welcome to your inbox</span>
+                                        <span className="text-slate-400 text-[10px] shrink-0">Just now</span>
+                                      </div>
+                                      <div className="p-1.5 rounded bg-slate-50 text-slate-600 flex justify-between">
+                                        <span className="truncate">Security Alert • Sign-in confirmed</span>
+                                        <span className="text-slate-400 text-[10px] shrink-0">Today</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <p className="text-[10px] text-center text-slate-400">
+                                    Direct access to your personal Inbox, Sent, Drafts, Starred, and Settings.
+                                  </p>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -3265,7 +3521,7 @@ export default function Experience() {
                     <div className="experience-glass-card rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-xs">
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center space-x-2">
                         <Briefcase className="h-5 w-5 text-[#004AAD]" />
-                        <span>Quick Reference: Child Account vs Business Account</span>
+                        <span>Quick Reference: Child vs Business vs Personal Account</span>
                       </h3>
 
                       <div className="overflow-x-auto">
@@ -3275,6 +3531,7 @@ export default function Experience() {
                               <th className="py-2.5 px-3">Feature & Capability</th>
                               <th className="py-2.5 px-3 text-[#004AAD]">Child Account</th>
                               <th className="py-2.5 px-3 text-indigo-700">Business Account</th>
+                              <th className="py-2.5 px-3 text-[#0052CC]">Personal Account</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -3282,26 +3539,31 @@ export default function Experience() {
                               <td className="py-2.5 px-3 font-semibold text-slate-800">Credential Format</td>
                               <td className="py-2.5 px-3">user@bnxmail.com or username</td>
                               <td className="py-2.5 px-3">admin@yourcompany.com (Custom Domain)</td>
+                              <td className="py-2.5 px-3">user@bnxmail.com or username</td>
                             </tr>
                             <tr>
                               <td className="py-2.5 px-3 font-semibold text-slate-800">Landing Location</td>
                               <td className="py-2.5 px-3">Direct to /inbox (Assigned Mailbox)</td>
                               <td className="py-2.5 px-3">/inbox (All Inbox Mode) or /business-onboarding</td>
+                              <td className="py-2.5 px-3">Direct to /inbox (Personal Inbox)</td>
                             </tr>
                             <tr>
                               <td className="py-2.5 px-3 font-semibold text-slate-800">All Inbox Access</td>
                               <td className="py-2.5 px-3 text-slate-400">Disabled (Personal Scope)</td>
                               <td className="py-2.5 px-3 text-emerald-600 font-bold">Enabled (Unified Enterprise Scope)</td>
+                              <td className="py-2.5 px-3 text-slate-400">Disabled (Personal Scope)</td>
                             </tr>
                             <tr>
                               <td className="py-2.5 px-3 font-semibold text-slate-800">User Management</td>
                               <td className="py-2.5 px-3 text-slate-400">None (Managed by Parent)</td>
                               <td className="py-2.5 px-3">Provision & Delete Child Mailboxes</td>
+                              <td className="py-2.5 px-3 text-slate-400">Self-managed (Free Signup)</td>
                             </tr>
                             <tr>
                               <td className="py-2.5 px-3 font-semibold text-slate-800">Domain Verification</td>
                               <td className="py-2.5 px-3 text-slate-400">Pre-configured</td>
                               <td className="py-2.5 px-3">Manage DNS MX, SPF & DKIM Records</td>
+                              <td className="py-2.5 px-3 text-slate-400">Uses @bnxmail.com</td>
                             </tr>
                           </tbody>
                         </table>
