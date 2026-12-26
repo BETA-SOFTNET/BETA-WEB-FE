@@ -4403,7 +4403,7 @@ export default function Experience() {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
                 Ready to Experience the BETA Ecosystem?
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-blue-100 max-w-xl mx-auto leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base !text-white max-w-xl mx-auto leading-relaxed">
                 Sign in now to access your personalized candidate dashboard, job applications, assessments, and corporate collaboration tools.
               </p>
 
