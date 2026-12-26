@@ -264,6 +264,35 @@ export default function Experience() {
   const [cliksAdditionalTab, setCliksAdditionalTab] = useState('email'); // 'email' | 'mobile'
   const [showCliksPassword, setShowCliksPassword] = useState(false);
   const [showCliksConfirmPassword, setShowCliksConfirmPassword] = useState(false);
+  const [cliksPassword, setCliksPassword] = useState('');
+  const [cliksConfirmPassword, setCliksConfirmPassword] = useState('');
+  const [cliksPasswordError, setCliksPasswordError] = useState('');
+  const [cliksPasswordSuccess, setCliksPasswordSuccess] = useState('');
+
+  const handleCliksCreateAccountPreview = () => {
+    setCliksPasswordError('');
+    setCliksPasswordSuccess('');
+
+    if (cliksPassword.length < 7) {
+      setCliksPasswordError('Password must be at least 7 characters long.');
+      return;
+    }
+    const digitCount = (cliksPassword.match(/\d/g) || []).length;
+    if (digitCount < 3) {
+      setCliksPasswordError('Password must contain at least 3 numeric digits (0–9).');
+      return;
+    }
+    if (!/[^A-Za-z0-9]/.test(cliksPassword)) {
+      setCliksPasswordError('Password must include at least 1 special character (e.g., @, #, $, %, &, !).');
+      return;
+    }
+    if (cliksPassword !== cliksConfirmPassword) {
+      setCliksPasswordError('Confirm Password must match the entered password.');
+      return;
+    }
+
+    setCliksPasswordSuccess('Password is valid! Account creation flow verified.');
+  };
 
   const cliksPersonalSteps = [
     {
@@ -330,13 +359,14 @@ export default function Experience() {
       shortTitle: 'Create Password',
       subtitle: 'Set and confirm a strong password for your new account (STEP 4 OF 4)',
       description:
-        'On the "Create password" screen (STEP 4 OF 4), your new email address is displayed at the top. Enter your Password, re-enter it in Confirm Password (using the eye icons to check if needed), meet all four password requirements, and click Create Account.',
+        'On the "Create password" screen (STEP 4 OF 4), your new email address is displayed at the top. Enter your Password, re-enter it in Confirm Password (using the eye icons to check if needed), meet all three password requirements, and click Create Account.',
       details: [
         { label: 'New Account Email', value: 'himblerjohn002@bnxmail.com', hint: 'Displayed below the heading' },
-        { label: 'Password Rules', value: '8+ chars, 1 uppercase, 1 number, 1 special char', hint: 'Required before Create Account' }
+        { label: 'Password Rules', value: 'Min 7 chars, 3 numbers (0–9), 1 special char (e.g., abc123@)', hint: 'Required before Create Account' }
       ],
       keyNotes: [
-        'Minimum 8 characters, at least one uppercase letter, one number, and one special character.',
+        'Minimum 7 characters, at least 3 numeric digits (0–9), and at least 1 special character (e.g., @, #, $, %, &, !).',
+        'Example valid password: abc123@ (7 characters, 3 numbers, 1 special character).',
         'Click "Create Account" to complete registration, or "Back" to review previous steps.'
       ],
       nextSteps: 'Your Cliks personal account is created and ready to sign in.',
@@ -4184,42 +4214,84 @@ export default function Experience() {
                                   </div>
 
                                   <div className="space-y-2.5">
-                                    <div className="px-3 py-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
-                                      <span className={showCliksPassword ? 'font-mono text-slate-800' : 'text-slate-400'}>
-                                        {showCliksPassword ? 'StrongPass@2026' : 'Password'}
-                                      </span>
+                                    <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs focus-within:border-[#4F46E5]">
+                                      <input
+                                        type={showCliksPassword ? 'text' : 'password'}
+                                        value={cliksPassword}
+                                        onChange={(e) => {
+                                          setCliksPassword(e.target.value);
+                                          setCliksPasswordError('');
+                                          setCliksPasswordSuccess('');
+                                        }}
+                                        placeholder="Password (e.g., abc123@)"
+                                        aria-label="Cliks Password"
+                                        className="w-full bg-transparent outline-none text-slate-800 placeholder:text-slate-400 font-mono text-xs pr-2"
+                                      />
                                       <button
                                         type="button"
                                         onClick={() => setShowCliksPassword((p) => !p)}
                                         aria-label={showCliksPassword ? 'Hide password' : 'Show password'}
-                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0"
+                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0 shrink-0"
                                       >
                                         {showCliksPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                       </button>
                                     </div>
 
-                                    <div className="px-3 py-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
-                                      <span className={showCliksConfirmPassword ? 'font-mono text-slate-800' : 'text-slate-400'}>
-                                        {showCliksConfirmPassword ? 'StrongPass@2026' : 'Confirm Password'}
-                                      </span>
+                                    <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs focus-within:border-[#4F46E5]">
+                                      <input
+                                        type={showCliksConfirmPassword ? 'text' : 'password'}
+                                        value={cliksConfirmPassword}
+                                        onChange={(e) => {
+                                          setCliksConfirmPassword(e.target.value);
+                                          setCliksPasswordError('');
+                                          setCliksPasswordSuccess('');
+                                        }}
+                                        placeholder="Confirm Password"
+                                        aria-label="Cliks Confirm Password"
+                                        className="w-full bg-transparent outline-none text-slate-800 placeholder:text-slate-400 font-mono text-xs pr-2"
+                                      />
                                       <button
                                         type="button"
                                         onClick={() => setShowCliksConfirmPassword((p) => !p)}
                                         aria-label={showCliksConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0"
+                                        className="text-slate-500 hover:text-slate-800 cursor-pointer border-none bg-transparent p-0 shrink-0"
                                       >
                                         {showCliksConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                       </button>
                                     </div>
 
-                                    <p className="text-[10px] font-semibold text-rose-600 leading-snug">
-                                      Must include: 8+ characters, one uppercase, one number, one special character
+                                    <p className="text-[10px] font-semibold text-slate-600 leading-snug">
+                                      Must include: Minimum 7 characters, at least 3 numbers (0–9), and 1 special character (e.g., @, #, $, %, &, !)
                                     </p>
+
+                                    {cliksPasswordError && (
+                                      <p className="text-[11px] font-semibold text-rose-600 leading-snug">
+                                        {cliksPasswordError}
+                                      </p>
+                                    )}
+
+                                    {cliksPasswordSuccess && (
+                                      <p className="text-[11px] font-semibold text-emerald-600 leading-snug">
+                                        {cliksPasswordSuccess}
+                                      </p>
+                                    )}
                                   </div>
 
                                   <div className="flex items-center justify-between pt-1">
-                                    <span className="text-xs font-bold text-[#4F46E5]">Back</span>
-                                    <span className="px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-xs font-bold">Create Account</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => setCliksStep(3)}
+                                      className="text-xs font-bold text-[#4F46E5] bg-transparent border-none cursor-pointer p-0"
+                                    >
+                                      Back
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={handleCliksCreateAccountPreview}
+                                      className="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold border-none cursor-pointer transition"
+                                    >
+                                      Create Account
+                                    </button>
                                   </div>
                                 </div>
                               )}
