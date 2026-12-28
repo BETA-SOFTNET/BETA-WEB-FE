@@ -130,11 +130,11 @@ function StatisticsSection() {
 
       {/* Statistics Grid */}
       <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 text-center items-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 text-center items-center">
           {/* Stat 1: Ecosystem Partners (100+) */}
-          <div className="relative px-4 py-2">
+          <div className="relative px-2 sm:px-4 py-2">
             <div className="relative inline-block">
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF2B44] to-[#FF4E6B] tracking-tight leading-none">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF2B44] to-[#FF4E6B] tracking-tight leading-none">
                 {Math.floor(ecosystemPartners)}+
               </div>
               <div className="w-16 sm:w-20 h-3 bg-rose-400/25 blur-md rounded-full mx-auto -mt-1 pointer-events-none" />
@@ -146,9 +146,9 @@ function StatisticsSection() {
           </div>
 
           {/* Stat 2: Integrations Built (50+) */}
-          <div className="relative px-4 py-2">
+          <div className="relative px-2 sm:px-4 py-2">
             <div className="relative inline-block">
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0E6237] to-[#10B981] tracking-tight leading-none">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0E6237] to-[#10B981] tracking-tight leading-none">
                 {Math.floor(integrationsBuilt)}+
               </div>
               <div className="w-14 sm:w-16 h-3 bg-emerald-400/25 blur-md rounded-full mx-auto -mt-1 pointer-events-none" />
@@ -160,9 +160,9 @@ function StatisticsSection() {
           </div>
 
           {/* Stat 3: Countries Served (20+) */}
-          <div className="relative px-4 py-2">
+          <div className="relative px-2 sm:px-4 py-2">
             <div className="relative inline-block">
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#581C87] to-[#7C3AED] tracking-tight leading-none">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#581C87] to-[#7C3AED] tracking-tight leading-none">
                 {Math.floor(countriesServed)}+
               </div>
               <div className="w-12 sm:w-14 h-3 bg-purple-400/25 blur-md rounded-full mx-auto -mt-1 pointer-events-none" />
@@ -174,9 +174,9 @@ function StatisticsSection() {
           </div>
 
           {/* Stat 4: Platform SLA (99.9%) */}
-          <div className="relative px-4 py-2">
+          <div className="relative px-2 sm:px-4 py-2">
             <div className="relative inline-block">
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0A3161] to-[#0D9488] tracking-tight leading-none">
+              <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0A3161] to-[#0D9488] tracking-tight leading-none">
                 {platformSla.toFixed(1)}%
               </div>
               <div className="w-16 sm:w-20 h-3 bg-cyan-400/25 blur-md rounded-full mx-auto -mt-1 pointer-events-none" />
@@ -339,7 +339,7 @@ function PartnerResourcesMarqueeSection() {
           <FileText className="h-3.5 w-3.5" />
           <span>Developer Resources</span>
         </div>
-        <h2 className="text-3xl md:text-5xl font-extrabold text-[#0A3161]">
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#0A3161]">
           Partner Resources
         </h2>
         <p className="text-slate-600 text-sm">
@@ -349,13 +349,13 @@ function PartnerResourcesMarqueeSection() {
 
       {/* Continuous Horizontal Marquee Container with Subtle Edge Masks */}
       <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] py-4">
-        <div className="resource-marquee-lr flex gap-6 w-max will-change-transform">
+        <div className="resource-marquee-lr flex gap-4 sm:gap-6 w-max will-change-transform">
           {marqueeCards.map((res, idx) => {
             const Icon = res.icon;
             return (
               <div
                 key={`${res.title}-${idx}`}
-                className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 text-center flex flex-col justify-between shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgb(0,0,0,0.08)] transition-all duration-300 group cursor-pointer w-[235px] sm:w-[260px] md:w-[275px] shrink-0 min-h-[250px]"
+                className="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 text-center flex flex-col justify-between shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgb(0,0,0,0.08)] transition-all duration-300 group cursor-pointer w-[220px] sm:w-[260px] md:w-[275px] shrink-0 min-h-[225px] sm:min-h-[250px]"
               >
                 <div className="h-11 w-11 mx-auto rounded-xl bg-cyan-50/80 border border-cyan-100/60 flex items-center justify-center text-cyan-500 group-hover:scale-105 group-hover:bg-cyan-50 transition-all duration-300">
                   <Icon className="h-5 w-5" />
@@ -996,7 +996,7 @@ export default function Partners() {
       `}</style>
 
       {/* SECTION 1: Futurisic Hero with Floating Network */}
-      <div className="relative overflow-hidden flex flex-col items-center justify-center pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-purple-950/20">
+      <div className="relative overflow-hidden flex flex-col items-center justify-center pt-6 sm:pt-8 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-purple-950/20">
         {/* Global Network Dot Matrix Map Background matching reference image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0 opacity-90"
@@ -1034,7 +1034,7 @@ export default function Partners() {
           </svg>
         </div>
 
-        <div className="max-w-4xl mx-auto text-center space-y-10 relative z-10">
+        <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 md:space-y-10 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1048,7 +1048,7 @@ export default function Partners() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight leading-none"
+            className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.08] sm:leading-[1.04] lg:leading-none"
           >
             Grow Together Through Strategic Partnerships
           </motion.h1>
@@ -1057,7 +1057,7 @@ export default function Partners() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-[#CBD5E1] text-base md:text-xl max-w-3xl mx-auto leading-relaxed"
+            className="text-[#CBD5E1] text-sm sm:text-base md:text-xl max-w-3xl mx-auto leading-relaxed"
           >
             Join our global ecosystem of technology, integration, reseller, and solution partners. Integrate features, coordinate sales pipelines, and scale enterprise solutions.
           </motion.p>
@@ -1086,22 +1086,22 @@ export default function Partners() {
       </div>
 
       {/* SECTION 2: PARTNER ECOSYSTEM VISUALIZATION */}
-      <section className="relative w-full py-16 md:py-24 bg-[#EDF4F9] overflow-hidden select-none">
+      <section className="relative w-full py-12 sm:py-16 md:py-24 bg-[#EDF4F9] overflow-hidden select-none">
         {/* Minimal Technology Side Accents (Subtle thin lines & geometric details on extreme edges) */}
         {/* Left Side Accent */}
-        <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-16 md:w-24 lg:w-32 max-w-[130px] pointer-events-none z-0 overflow-hidden select-none">
+        <div className="hidden sm:block absolute left-0 top-0 bottom-0 w-10 sm:w-16 md:w-24 lg:w-32 max-w-[130px] pointer-events-none z-0 overflow-hidden select-none">
           <BlueSideFrame side="left" />
         </div>
 
         {/* Right Side Accent (Mirrored) */}
-        <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-16 md:w-24 lg:w-32 max-w-[130px] pointer-events-none z-0 overflow-hidden select-none">
+        <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-10 sm:w-16 md:w-24 lg:w-32 max-w-[130px] pointer-events-none z-0 overflow-hidden select-none">
           <BlueSideFrame side="right" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0B2545] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0B2545] tracking-tight">
               Partner Ecosystem Visualization
             </h2>
             <p className="mt-3 text-[#475569] text-sm sm:text-base md:text-lg">
@@ -1109,8 +1109,54 @@ export default function Partners() {
             </p>
           </div>
 
-          {/* Ecosystem Visual Canvas Area */}
-          <div className="relative w-full max-w-5xl mx-auto h-[480px] sm:h-[540px] md:h-[600px] lg:h-[620px] flex items-center justify-center">
+          {/* Mobile Ecosystem Layout (< 640px) - Zero overlap or edge clipping */}
+          <div className="flex flex-col items-center gap-6 sm:hidden max-w-md mx-auto">
+            <div
+              className="w-28 h-28 rounded-full bg-white flex flex-col items-center justify-center text-center select-none"
+              style={{
+                border: '3.5px solid #FF4D15',
+                boxShadow: '0 0 32px rgba(255, 77, 21, 0.34), 0 0 14px rgba(255, 77, 21, 0.22), 0 10px 25px rgba(11, 37, 69, 0.08)'
+              }}
+            >
+              <Building className="w-7 h-7 text-[#FF4D15] mb-1" strokeWidth={2} />
+              <span className="font-extrabold text-[#0B2545] tracking-wider uppercase text-[11px]">
+                BETA HUB
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3.5 w-full">
+              {[
+                { label: 'Internet', Icon: Globe, bg: '#FFF0E5', iconClass: 'text-slate-800' },
+                { label: 'Application', Icon: Layers, bg: '#E0F2FE', iconClass: 'text-[#0284C7]' },
+                { label: 'Development', Icon: Code2, bg: '#F3E8FF', iconClass: 'text-[#9333EA]' },
+                { label: 'Users', Icon: Users, bg: '#FFE4E6', iconClass: 'text-[#E11D48]' },
+                { label: 'Infrastructure', Icon: Cpu, bg: '#DCFCE7', iconClass: 'text-[#059669]', spanTwo: true }
+              ].map((node) => {
+                const NodeIcon = node.Icon;
+                return (
+                  <div
+                    key={node.label}
+                    className={`rounded-[20px] bg-white p-4 flex flex-col items-center justify-center text-center shadow-[0_10px_28px_rgba(15,23,42,0.06)] border border-white/90 ${
+                      node.spanTwo ? 'col-span-2 w-full max-w-[190px] mx-auto' : ''
+                    }`}
+                  >
+                    <div
+                      className="w-10 h-10 rounded-full flex items-center justify-center mb-2"
+                      style={{ backgroundColor: node.bg }}
+                    >
+                      <NodeIcon className={`w-5 h-5 ${node.iconClass}`} strokeWidth={2} />
+                    </div>
+                    <span className="font-bold text-[#0B2545] tracking-tight text-sm">
+                      {node.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Ecosystem Visual Canvas Area (Tablet & Desktop >= 640px) */}
+          <div className="hidden sm:flex relative w-full max-w-5xl mx-auto h-[500px] md:h-[600px] lg:h-[620px] items-center justify-center">
             {/* Concentric Subtle Circular Rings (Behind cards and hub, no connecting lines) */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none"
@@ -1151,8 +1197,8 @@ export default function Partners() {
                 left: '50%',
                 top: '50%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(120px, 17vw, 175px)',
-                height: 'clamp(120px, 17vw, 175px)',
+                width: 'clamp(112px, 16vw, 175px)',
+                height: 'clamp(112px, 16vw, 175px)',
                 border: '3.5px solid #FF4D15',
                 boxShadow: '0 0 40px rgba(255, 77, 21, 0.38), 0 0 18px rgba(255, 77, 21, 0.25), 0 10px 25px rgba(11, 37, 69, 0.08)'
               }}
@@ -1178,8 +1224,8 @@ export default function Partners() {
                 left: '50%',
                 top: '15%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(150px, 22vw, 245px)',
-                height: 'clamp(95px, 13vw, 136px)',
+                width: 'clamp(132px, 19.5vw, 245px)',
+                height: 'clamp(88px, 12.5vw, 136px)',
                 boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.9)'
               }}
@@ -1213,8 +1259,8 @@ export default function Partners() {
                 left: '19%',
                 top: '50%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(150px, 22vw, 245px)',
-                height: 'clamp(95px, 13vw, 136px)',
+                width: 'clamp(132px, 19.5vw, 245px)',
+                height: 'clamp(88px, 12.5vw, 136px)',
                 boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.9)'
               }}
@@ -1248,8 +1294,8 @@ export default function Partners() {
                 left: '81%',
                 top: '50%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(150px, 22vw, 245px)',
-                height: 'clamp(95px, 13vw, 136px)',
+                width: 'clamp(132px, 19.5vw, 245px)',
+                height: 'clamp(88px, 12.5vw, 136px)',
                 boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.9)'
               }}
@@ -1283,8 +1329,8 @@ export default function Partners() {
                 left: '31%',
                 top: '84%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(150px, 22vw, 245px)',
-                height: 'clamp(95px, 13vw, 136px)',
+                width: 'clamp(132px, 19.5vw, 245px)',
+                height: 'clamp(88px, 12.5vw, 136px)',
                 boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.9)'
               }}
@@ -1318,8 +1364,8 @@ export default function Partners() {
                 left: '69%',
                 top: '84%',
                 transform: 'translate(-50%, -50%)',
-                width: 'clamp(150px, 22vw, 245px)',
-                height: 'clamp(95px, 13vw, 136px)',
+                width: 'clamp(132px, 19.5vw, 245px)',
+                height: 'clamp(88px, 12.5vw, 136px)',
                 boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.9)'
               }}
@@ -1349,16 +1395,16 @@ export default function Partners() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 space-y-36">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20 lg:mt-24 space-y-20 sm:space-y-28 lg:space-y-36">
 
         {/* SECTION 3: PARTNER BENEFITS SECTION */}
-        <div className="space-y-12 overflow-hidden">
+        <div className="space-y-10 sm:space-y-12 overflow-hidden">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#FF6325]/10 border border-[#FF6325]/20 text-[#FF6325] text-xs font-semibold uppercase tracking-wider">
               <Award className="h-3.5 w-3.5" />
               <span>Program Benefits</span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white">Partner Program Benefits</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white">Partner Program Benefits</h2>
             <p className="text-[#CBD5E1] text-sm">We provide technical support, joint marketing, and early access code resources.</p>
           </div>
 
@@ -1366,13 +1412,13 @@ export default function Partners() {
           <div className="space-y-6 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] py-2">
             {/* TOP ROW: LEFT -> RIGHT */}
             <div className="w-full overflow-hidden">
-              <div className="partner-marquee-lr flex gap-6">
+              <div className="partner-marquee-lr flex gap-4 sm:gap-6">
                 {[...benefits.slice(0, 3), ...benefits.slice(0, 3), ...benefits.slice(0, 3), ...benefits.slice(0, 3)].map((ben, idx) => {
                   const Icon = ben.icon;
                   return (
                     <div
                       key={`top-${ben.id}-${idx}`}
-                      className="glass-card-neon p-8 rounded-3xl border text-left space-y-4 shadow-sm w-[340px] sm:w-[380px] md:w-[410px] flex-shrink-0"
+                      className="glass-card-neon p-6 sm:p-8 rounded-3xl border text-left space-y-4 shadow-sm w-[260px] sm:w-[340px] md:w-[410px] flex-shrink-0"
                     >
                       <div className={`h-11 w-11 rounded-xl flex items-center justify-center border ${ben.bg}`}>
                         <Icon className={`h-5.5 w-5.5 ${ben.color}`} />
@@ -1387,13 +1433,13 @@ export default function Partners() {
 
             {/* BOTTOM ROW: RIGHT -> LEFT */}
             <div className="w-full overflow-hidden">
-              <div className="partner-marquee-rl flex gap-6">
+              <div className="partner-marquee-rl flex gap-4 sm:gap-6">
                 {[...benefits.slice(3, 6), ...benefits.slice(3, 6), ...benefits.slice(3, 6), ...benefits.slice(3, 6)].map((ben, idx) => {
                   const Icon = ben.icon;
                   return (
                     <div
                       key={`bottom-${ben.id}-${idx}`}
-                      className="glass-card-neon p-8 rounded-3xl border text-left space-y-4 shadow-sm w-[340px] sm:w-[380px] md:w-[410px] flex-shrink-0"
+                      className="glass-card-neon p-6 sm:p-8 rounded-3xl border text-left space-y-4 shadow-sm w-[260px] sm:w-[340px] md:w-[410px] flex-shrink-0"
                     >
                       <div className={`h-11 w-11 rounded-xl flex items-center justify-center border ${ben.bg}`}>
                         <Icon className={`h-5.5 w-5.5 ${ben.color}`} />
@@ -1421,20 +1467,20 @@ export default function Partners() {
               <Users className="h-3.5 w-3.5" />
               <span>Alliance Tiers</span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0A3161] tracking-tight">Partner Categories</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#0A3161] tracking-tight">Partner Categories</h2>
             <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
               Discover where your business fits inside the Beta Strategic network.
             </p>
           </div>
 
           {/* 5 CARDS: DESKTOP (3 IN FIRST ROW, 2 CENTERED IN SECOND ROW), TABLET (2 PER ROW), MOBILE (1 PER ROW) */}
-          <div className="relative z-10 flex flex-wrap justify-center gap-8">
+          <div className="relative z-10 flex flex-wrap justify-center gap-5 sm:gap-6 md:gap-8">
             {categories.map((cat) => {
               const Icon = cat.icon;
               return (
                 <div
                   key={cat.title}
-                  className="partner-category-card p-7 sm:p-8 group cursor-pointer"
+                  className="partner-category-card p-6 sm:p-8 group cursor-pointer"
                 >
                   {/* Subtle translucent circular accent shape in bottom-right corner */}
                   <div className={`absolute -bottom-8 -right-8 w-24 h-24 rounded-full pointer-events-none opacity-[0.08] ${cat.accentBg} blur-xl`} />
@@ -1477,7 +1523,7 @@ export default function Partners() {
         </div>
 
         {/* SECTION 6: PARTNER SUCCESS STORIES */}
-        <section className="relative w-full py-16 sm:py-20 md:py-24 bg-[#D5EEFE] overflow-hidden select-none">
+        <section className="relative w-full py-12 sm:py-20 md:py-24 bg-[#D5EEFE] overflow-hidden select-none">
           {/* Top-Right Blue Halftone / Dotted Pattern */}
           <div className="absolute top-0 right-0 w-64 sm:w-80 md:w-[440px] h-64 sm:h-80 md:h-[440px] pointer-events-none z-0">
             <svg className="w-full h-full" viewBox="0 0 400 400" fill="none">
@@ -1565,12 +1611,12 @@ export default function Partners() {
               {/* Horizontal Scroll Story Grid (White Cards standing out on #9DD1F5) */}
               <div
                 ref={carouselRef}
-                className="flex space-x-5 overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory text-left"
+                className="flex space-x-4 sm:space-x-5 overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory text-left"
               >
                 {successStories.map((story) => (
                   <div
                     key={story.id}
-                    className="relative flex-shrink-0 w-[295px] sm:w-[325px] md:w-[335px] snap-start rounded-[24px] bg-white p-6 sm:p-7 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,50,120,0.08)] border border-white/80 group select-none min-h-[370px]"
+                    className="relative flex-shrink-0 w-[270px] sm:w-[325px] md:w-[335px] snap-start rounded-[24px] bg-white p-5 sm:p-7 flex flex-col justify-between shadow-[0_10px_30px_rgba(0,50,120,0.08)] border border-white/80 group select-none min-h-[320px] sm:min-h-[370px]"
                   >
                     <div className="relative z-10 space-y-5">
                       {/* Category Pill Outline */}
@@ -1605,7 +1651,7 @@ export default function Partners() {
           </div>
         </section>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 space-y-36">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20 lg:mt-24 space-y-20 sm:space-y-28 lg:space-y-36">
 
         {/* SECTION 7: PARTNERSHIP JOURNEY ROADMAP */}
         <motion.div
@@ -1613,7 +1659,7 @@ export default function Partners() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: false, amount: 0.2 }}
-          className="space-y-16 will-change-transform"
+          className="space-y-10 sm:space-y-16 will-change-transform"
         >
           <div className="text-center max-w-2xl mx-auto space-y-3">
             {/* 1. PROGRESSION ROADMAP badge */}
@@ -1628,7 +1674,7 @@ export default function Partners() {
             {/* 2. Partnership Journey heading */}
             <motion.h2
               variants={journeyItemVariants}
-              className="text-3xl md:text-5xl font-extrabold text-white"
+              className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white"
             >
               Partnership Journey
             </motion.h2>
@@ -1645,12 +1691,12 @@ export default function Partners() {
           {/* 4. Main roadmap container */}
           <motion.div
             variants={journeyItemVariants}
-            className="glass-card-neon p-8 rounded-3xl border border-white/10 shadow-xl text-left relative overflow-hidden"
+            className="glass-card-neon p-5 sm:p-8 rounded-3xl border border-white/10 shadow-xl text-left relative overflow-hidden"
           >
-            {/* Horizontal Timeline flow */}
+            {/* Responsive Timeline flow: vertical/grid on mobile & tablet, 7-step horizontal row on xl desktop */}
             <motion.div
               variants={journeyStepsContainerVariants}
-              className="relative flex flex-col md:flex-row items-start md:items-stretch justify-between gap-8 md:gap-4 overflow-x-auto pb-4 scrollbar-none"
+              className="relative grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:flex xl:flex-row items-start xl:items-stretch justify-between gap-6 xl:gap-4"
             >
               {journeyRoadmap.map((node, idx) => {
                 const colorSet = getRoadmapColor(idx);
@@ -1658,22 +1704,22 @@ export default function Partners() {
                   <motion.div
                     key={node.step}
                     variants={journeyStepVariants}
-                    className="flex-1 min-w-[140px] space-y-4 relative group"
+                    className="flex-1 min-w-0 space-y-3 sm:space-y-4 relative group"
                   >
                     {/* glowing step number node circle */}
                     <div className="flex items-center space-x-3">
-                      <div className={`h-9 w-9 rounded-full bg-slate-900 border ${colorSet.border} flex items-center justify-center font-black text-xs ${colorSet.text} shadow-md ${colorSet.shadow} ${colorSet.hoverBg} ${colorSet.hoverText} transition duration-300`}>
+                      <div className={`h-9 w-9 shrink-0 rounded-full bg-slate-900 border ${colorSet.border} flex items-center justify-center font-black text-xs ${colorSet.text} shadow-md ${colorSet.shadow} ${colorSet.hoverBg} ${colorSet.hoverText} transition duration-300`}>
                         {node.step}
                       </div>
                       {/* Connecting line */}
                       {idx < journeyRoadmap.length - 1 && (
-                        <div className="hidden md:block h-[1px] flex-grow bg-gradient-to-r from-[#FF6325]/40 via-[#0E0F89]/40 to-[#135029]/40" />
+                        <div className="hidden xl:block h-[1px] flex-grow bg-gradient-to-r from-[#FF6325]/40 via-[#0E0F89]/40 to-[#135029]/40" />
                       )}
                     </div>
 
-                    <div className="space-y-1 pr-4">
+                    <div className="space-y-1 xl:pr-2">
                       <h4 className={`text-sm font-black text-white ${colorSet.focusText} transition-colors`}>{node.title}</h4>
-                      <p className="text-[10px] text-[#CBD5E1] leading-relaxed font-medium">{node.desc}</p>
+                      <p className="text-xs xl:text-[11px] text-[#CBD5E1] leading-relaxed font-medium">{node.desc}</p>
                     </div>
                   </motion.div>
                 );
@@ -1695,7 +1741,7 @@ export default function Partners() {
           className="max-w-2xl mx-auto space-y-8 will-change-transform"
         >
           <div className="text-center space-y-3">
-            <motion.h2 variants={portalItemVariants} className="text-3xl md:text-4xl font-extrabold text-white">
+            <motion.h2 variants={portalItemVariants} className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
               Partner Application Portal
             </motion.h2>
             <motion.p variants={portalItemVariants} className="text-[#CBD5E1] text-sm">
@@ -1730,7 +1776,7 @@ export default function Partners() {
           {/* Form container */}
           <motion.div
             variants={portalItemVariants}
-            className="glass-card-neon p-8 rounded-3xl border border-white/10 shadow-2xl relative"
+            className="glass-card-neon p-5 sm:p-8 rounded-3xl border border-white/10 shadow-2xl relative"
           >
             <form onSubmit={handleSubmit} className="space-y-6 text-left">
               <AnimatePresence mode="wait">
@@ -1907,7 +1953,7 @@ export default function Partners() {
               </AnimatePresence>
 
               {/* Navigation buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-white/5">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-white/5">
                 <button
                   type="button"
                   onClick={handlePrevStep}
@@ -1965,13 +2011,13 @@ export default function Partners() {
         </motion.div>
 
         {/* SECTION 10: FINAL CTA SECTION */}
-        <div className="relative overflow-hidden rounded-3xl p-10 md:p-16 border border-[#0A3161]/15 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #F2FAF5 0%, #E7EFFB 33%, #EAEBFA 66%, #FFEAE2 100%)' }}>
+        <div className="relative overflow-hidden rounded-3xl p-6 sm:p-10 md:p-16 border border-[#0A3161]/15 text-center shadow-2xl" style={{ background: 'linear-gradient(135deg, #F2FAF5 0%, #E7EFFB 33%, #EAEBFA 66%, #FFEAE2 100%)' }}>
           {/* Floating blur circles */}
           <div className="absolute top-[-40px] left-[-40px] w-52 h-52 bg-white/40 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute bottom-[-40px] right-[-40px] w-64 h-64 bg-white/40 rounded-full blur-2xl pointer-events-none" />
 
           <div className="relative z-10 space-y-6 max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-black text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white leading-tight">
               Let's Build the Future Together
             </h2>
             <p className="text-white/80 max-w-xl mx-auto text-sm md:text-base leading-relaxed font-medium">
