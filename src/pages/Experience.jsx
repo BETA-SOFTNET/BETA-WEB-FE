@@ -2890,7 +2890,7 @@ export default function Experience() {
                     </a>
 
                     <a
-                      href="https://www.bnxmail.com/login"
+                      href="https://bnxmail.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center space-x-2 shadow-xs"
