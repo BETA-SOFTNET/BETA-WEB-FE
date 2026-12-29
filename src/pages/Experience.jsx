@@ -2825,14 +2825,15 @@ export default function Experience() {
                       <ArrowRight className="h-4 w-4" strokeWidth={2} />
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={handleStartSignIn}
+                    <a
+                      href="https://b2auth.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
                     >
                       <LogIn className="h-4 w-4" strokeWidth={2} />
                       <span>Ready to Sign In</span>
-                    </button>
+                    </a>
                   )}
                 </div>
               );
